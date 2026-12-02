@@ -16,6 +16,8 @@ export type BoardMessage =
   | { key: 'locked' }
   | { key: 'emptySlots'; count: number }
   | { key: 'notSolved' }
+  /** Truth-table level tested wrong. `rows` are the wrong rows, counted from 1. */
+  | { key: 'wrongRows'; rows: number[] }
   | { key: 'solved' };
 
 export interface BoardState {
@@ -167,15 +169,21 @@ export function boardReducer(level: Level, state: BoardState, action: BoardActio
           message: { key: 'emptySlots', count: result.emptySlots.length },
         };
       }
-      // Show the first wrong row, so the player sees what to fix. If all are right, stay put.
-      const firstFailed = result.cases.findIndex((testCase) => !testCase.passed);
+      // Keep the board on the row the player is looking at, so the goal and the switches never
+      // change by themselves. The message lists the wrong rows, and the table marks them with ✗.
+      const wrongRows = result.cases.flatMap((testCase, index) =>
+        testCase.passed ? [] : [index + 1],
+      );
       return {
         ...state,
         result,
-        viewedCase: firstFailed === -1 ? state.viewedCase : firstFailed,
         attempts: state.attempts + 1,
         selectedGate: null,
-        message: { key: result.solved ? 'solved' : 'notSolved' },
+        message: result.solved
+          ? { key: 'solved' }
+          : hasTruthTable(level)
+            ? { key: 'wrongRows', rows: wrongRows }
+            : { key: 'notSolved' },
       };
     }
 

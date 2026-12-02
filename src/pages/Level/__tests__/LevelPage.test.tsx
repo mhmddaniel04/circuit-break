@@ -147,10 +147,16 @@ describe('LevelPage', () => {
     fireEvent.click(screen.getByRole('button', { name: /test circuit/i }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(screen.getAllByRole('row')).toHaveLength(5); // header + 4 cases
+    // The board stays on row 4 (the goal does not change), and the message names the wrong rows.
+    expect(screen.getByText(/row 4 of 4/i)).toBeInTheDocument();
+    expect(screen.getByText(/this row is right ✓, but rows 2, 3 are wrong/i)).toBeInTheDocument();
     // A = 0, B = 1: OR lights the bulb, but it should be off, so it is marked wrong.
+    fireEvent.click(screen.getByRole('button', { name: /show row 2 on the board/i }));
+    expect(screen.getByText(/row 2 of 4/i)).toBeInTheDocument();
     expect(
       screen.getByRole('img', { name: /bulb Y is wrong \(must stay OFF\)/i }),
     ).toBeInTheDocument();
+    expect(screen.getByText(/this row is wrong, so look at the red bulb/i)).toBeInTheDocument();
   });
 
   it('starts a truth-table level on a row where the bulb must be ON', () => {

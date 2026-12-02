@@ -66,6 +66,9 @@
       "locked": "This gate is locked and cannot be changed.",
       "emptySlots": "Fill every slot before testing ({{count}} empty).",
       "notSolved": "Not quite! Look at the red bulbs and try again.",
+      "rowWrong": "Not quite! This row is wrong, so look at the red bulb. Wrong rows: {{rows}}.",
+      "otherRowsWrong_one": "This row is right ✓, but row {{rows}} is wrong. Flip the switches to row {{first}} to fix it.",
+      "otherRowsWrong_other": "This row is right ✓, but rows {{rows}} are wrong. Flip the switches to row {{first}} to fix it.",
       "solved": "Circuit complete!"
     },
     "lessonLocked": "Read the District {{world}} lesson first to unlock this level.",

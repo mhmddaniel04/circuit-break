@@ -76,9 +76,14 @@ test('a wrong circuit shows which cases fail', async ({ page }) => {
   await page.getByRole('button', { name: /^Slot s1,/ }).click();
   await page.getByRole('button', { name: /test circuit/i }).click();
 
-  await expect(page.getByRole('status')).toContainText('Not quite');
-  await expect(page.getByRole('img', { name: /bulb Y is wrong/i })).toBeVisible();
+  // The board stays on the same row, and the message names the wrong rows.
+  await expect(page.getByText(/row 4 of 4/i)).toBeVisible();
+  await expect(page.getByRole('status')).toContainText('rows 2, 3 are wrong');
   await expect(page.getByRole('table').getByRole('row')).toHaveCount(5);
+  // Tapping a ✗ row shows it on the board, with the wrong bulb in red.
+  await page.getByRole('button', { name: 'Show row 2 on the board' }).click();
+  await expect(page.getByRole('img', { name: /bulb Y is wrong/i })).toBeVisible();
+  await expect(page.getByRole('status')).toContainText('This row is wrong');
 });
 
 test('the whole level can be played with the keyboard only', async ({ page }) => {

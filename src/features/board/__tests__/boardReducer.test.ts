@@ -1,4 +1,5 @@
-import { getLevel, type Level } from '@/levels';
+import { getTestCases, slotAccepts, type Placement } from '@/features/simulation';
+import { getLevel, LEVELS, type Level } from '@/levels';
 import {
   boardReducer,
   createInitialState,
@@ -97,11 +98,20 @@ describe('boardReducer', () => {
     expect(state.attempts).toBe(1);
   });
 
-  it('shows the first failing case when the circuit is wrong', () => {
+  it('keeps the same row on screen and lists the wrong rows when the circuit is wrong', () => {
+    // AND level starts on row 4 (A = 1, B = 1). OR is right there, but wrong on rows 2 and 3.
     const state = play(andLevel, { type: 'placeGate', slotId: 's1', gate: 'OR' }, { type: 'test' });
     expect(state.result?.solved).toBe(false);
-    expect(state.viewedCase).toBe(1); // A = 0, B = 1 is the first case OR gets wrong
-    expect(state.message).toEqual({ key: 'notSolved' });
+    expect(state.viewedCase).toBe(3);
+    expect(state.message).toEqual({ key: 'wrongRows', rows: [2, 3] });
+  });
+
+  it('says notSolved on a level without a truth table', () => {
+    const wrongLevel = getLevel('w2-l2')!;
+    const gate = wrongLevel.toolbox[0].gate;
+    const placed = play(wrongLevel, { type: 'placeGate', slotId: wrongLevel.slots[0].id, gate });
+    const state = boardReducer(wrongLevel, placed, { type: 'test' });
+    if (!state.result?.solved) expect(state.message).toEqual({ key: 'notSolved' });
   });
 
   it('clears the test result when the board changes', () => {
@@ -160,5 +170,49 @@ describe('boardReducer', () => {
   it('can show any row before the first test', () => {
     expect(play(andLevel, { type: 'viewCase', index: 0 }).viewedCase).toBe(0);
     expect(play(andLevel, { type: 'viewCase', index: 9 }).viewedCase).toBe(3);
+  });
+});
+
+describe('a wrong test never changes the question', () => {
+  /** Every way to fill the open slots with the level's toolbox. */
+  function allPlacements(level: Level): Placement[] {
+    const open = level.slots.filter((slot) => !slot.fixedGate);
+    const left = new Map(level.toolbox.map((item) => [item.gate, item.count] as const));
+    const found: Placement[] = [];
+    const placement: Placement = {};
+    const search = (index: number): void => {
+      if (index === open.length) {
+        found.push({ ...placement });
+        return;
+      }
+      for (const [gate, count] of left) {
+        if (count === 0 || !slotAccepts(level, open[index].id, gate)) continue;
+        left.set(gate, count - 1);
+        placement[open[index].id] = gate;
+        search(index + 1);
+        delete placement[open[index].id];
+        left.set(gate, count);
+      }
+    };
+    search(0);
+    return found;
+  }
+
+  it.each(LEVELS)('$id keeps the same row, goal and switches after any wrong answer', (level) => {
+    const cases = getTestCases(level);
+    for (const placement of allPlacements(level)) {
+      for (let row = 0; row < cases.length; row++) {
+        const before: BoardState = { ...createInitialState(level), placement, viewedCase: row };
+        const after = boardReducer(level, before, { type: 'test' });
+        if (after.result?.solved) continue;
+        expect(after.viewedCase).toBe(row);
+        if (hasTruthTable(level)) {
+          const wrong = after.result!.cases.flatMap((c, i) => (c.passed ? [] : [i + 1]));
+          expect(after.message).toEqual({ key: 'wrongRows', rows: wrong });
+        } else {
+          expect(after.message).toEqual({ key: 'notSolved' });
+        }
+      }
+    }
   });
 });

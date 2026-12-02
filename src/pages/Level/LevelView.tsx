@@ -402,6 +402,19 @@ export function RowStrip({
 type Translate = ReturnType<typeof useTranslation>['t'];
 
 export function messageText(state: BoardState, t: Translate): string {
+  if (state.message?.key === 'wrongRows') {
+    // Worded for the row on screen right now, so it stays true when the player flips the switches.
+    const { rows } = state.message;
+    const onScreen = state.viewedCase + 1;
+    if (rows.includes(onScreen)) {
+      return t('level.messages.rowWrong', { rows: rows.join(', ') });
+    }
+    return t('level.messages.otherRowsWrong', {
+      count: rows.length,
+      rows: rows.join(', '),
+      first: rows[0],
+    });
+  }
   if (state.message) {
     const { key, ...values } = state.message;
     return t(`level.messages.${key}`, values);
@@ -414,7 +427,9 @@ export function messageText(state: BoardState, t: Translate): string {
 function bitMood(state: BoardState): BitMood {
   if (!state.message) return 'happy';
   if (state.message.key === 'solved') return 'celebrating';
-  return state.message.key === 'notSolved' ? 'oops' : 'explaining';
+  return state.message.key === 'notSolved' || state.message.key === 'wrongRows'
+    ? 'oops'
+    : 'explaining';
 }
 
 function messageTone(state: BoardState): string | undefined {

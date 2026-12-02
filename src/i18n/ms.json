@@ -66,6 +66,8 @@
       "locked": "Get ini dikunci dan tidak boleh ditukar.",
       "emptySlots": "Isi semua slot sebelum menguji ({{count}} kosong).",
       "notSolved": "Hampir! Lihat mentol merah dan cuba lagi.",
+      "rowWrong": "Hampir! Baris ini salah, jadi lihat mentol merah. Baris salah: {{rows}}.",
+      "otherRowsWrong": "Baris ini betul ✓, tetapi baris {{rows}} salah. Tukar suis ke baris {{first}} untuk membaikinya.",
       "solved": "Litar lengkap!"
     },
     "lessonLocked": "Baca pelajaran Daerah {{world}} dahulu untuk membuka tahap ini.",

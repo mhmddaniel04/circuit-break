@@ -92,3 +92,32 @@ export async function placeSolution(page: Page, level: LevelData): Promise<void>
     await slotButton(page, slot.id).click();
   }
 }
+
+/** The gates already on the board when the level starts (repair levels). */
+export function initialPlacementFor(level: LevelData): Placement {
+  const placement: Placement = {};
+  for (const slot of level.slots)
+    if (slot.initialGate) placement[slot.id] = slot.initialGate as never;
+  return placement;
+}
+
+/** Changes the board from one placement to another by clicking: removes first, then places. */
+export async function changeBoard(
+  page: Page,
+  level: LevelData,
+  from: Placement,
+  to: Placement,
+): Promise<void> {
+  for (const slot of level.slots) {
+    if (slot.fixedGate || !from[slot.id] || from[slot.id] === to[slot.id]) continue;
+    await unselectAll(page);
+    await slotButton(page, slot.id).click();
+  }
+  for (const slot of level.slots) {
+    const gate = to[slot.id];
+    if (!gate || slot.fixedGate || from[slot.id] === gate) continue;
+    const button = toolboxButton(page, gate);
+    if ((await button.getAttribute('aria-pressed')) !== 'true') await button.click();
+    await slotButton(page, slot.id).click();
+  }
+}
