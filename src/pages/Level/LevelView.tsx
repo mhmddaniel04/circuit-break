@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { BitAvatar, type BitMood } from '@/components/ui/BitAvatar';
@@ -35,6 +35,8 @@ import { formatTime } from '@/lib/formatTime';
 import { useElapsedSeconds } from '@/lib/useElapsedSeconds';
 import { useKeyboardShortcuts } from '@/lib/useKeyboardShortcuts';
 import styles from './LevelPage.module.css';
+import { TestBanner } from './TestBanner';
+import { TruthTableGuide, type GuideFocus } from './TruthTableGuide';
 import { TutorialPanel } from './TutorialPanel';
 import { useLevelSounds } from './useLevelSounds';
 
@@ -64,7 +66,29 @@ export function LevelView({ level, onReplay, mode = 'story' }: LevelViewProps) {
   const lang = i18n.language === 'ms' ? 'ms' : 'en';
   const hint = useHints(level, lang);
   const colorBlind = useSettingsStore((settings) => settings.colorBlind);
+  const guideSeen = useSettingsStore((settings) => settings.guidesSeen.includes('truthTable'));
+  const markGuideSeen = useSettingsStore((settings) => settings.markGuideSeen);
   useLevelSounds(state);
+  const truthTable = hasTruthTable(level);
+
+  // The truth-table guide opens by itself the first time, and again from "How does this work?".
+  const [guideOpen, setGuideOpen] = useState(() => truthTable && !guideSeen);
+  const [guideFocus, setGuideFocus] = useState<GuideFocus | null>(() =>
+    truthTable && !guideSeen ? 'table' : null,
+  );
+  const openGuide = () => {
+    setGuideOpen(true);
+    setGuideFocus('table');
+  };
+  const closeGuide = () => {
+    setGuideOpen(false);
+    setGuideFocus(null);
+    markGuideSeen('truthTable');
+  };
+
+  // A wrong test gives the board a short shake, so the player feels it.
+  const boardRef = useRef<HTMLElement>(null);
+  useShakeOnFail(boardRef, state.result);
 
   const [hintPanel, setHintPanel] = useState<HintPanelState>('closed');
   const coins = usePlayerStore((player) => player.coins);
@@ -143,7 +167,6 @@ export function LevelView({ level, onReplay, mode = 'story' }: LevelViewProps) {
     outcome === null,
   );
 
-  const truthTable = hasTruthTable(level);
   const districtLevels = getLevelsByWorld(level.world);
   const districtDone = districtLevels.filter((l) => records[l.id] !== undefined).length;
 
@@ -176,10 +199,16 @@ export function LevelView({ level, onReplay, mode = 'story' }: LevelViewProps) {
             {t('level.goal')}
           </h2>
           <p className={styles.concept}>{level.concept[lang]}</p>
+          {truthTable && (
+            <p className={styles.goalRows}>
+              {t('level.goalEveryRow', { bulbs: level.bulbs.map((bulb) => bulb.id).join(', ') })}
+            </p>
+          )}
         </section>
 
         <div className={styles.center}>
           {level.tutorial && <TutorialPanel steps={level.tutorial} />}
+          {guideOpen && <TruthTableGuide onFocus={setGuideFocus} onClose={closeGuide} />}
 
           {hintPanel === 'confirm' && (
             <aside className={styles.hint}>
@@ -203,7 +232,19 @@ export function LevelView({ level, onReplay, mode = 'story' }: LevelViewProps) {
 
           {truthTable && <RowStrip level={level} index={state.viewedCase} result={state.result} />}
 
-          <section className={styles.boardCard}>
+          <section
+            ref={boardRef}
+            className={cx(styles.boardCard, guideFocus === 'switches' && styles.guideFocus)}
+          >
+            {state.result && (
+              <TestBanner
+                key={state.attempts}
+                result={state.result}
+                viewedCase={state.viewedCase}
+                truthTable={truthTable}
+                onShowRow={(index) => dispatch({ type: 'viewCase', index })}
+              />
+            )}
             <Board
               level={level}
               placement={state.placement}
@@ -229,14 +270,22 @@ export function LevelView({ level, onReplay, mode = 'story' }: LevelViewProps) {
           </div>
         </div>
 
-        <div className={styles.results}>
+        <div className={cx(styles.results, guideFocus === 'table' && styles.guideFocus)}>
           {truthTable ? (
-            <CaseTable
-              level={level}
-              result={state.result}
-              viewedCase={state.viewedCase}
-              onView={(index) => dispatch({ type: 'viewCase', index })}
-            />
+            <>
+              <CaseTable
+                level={level}
+                result={state.result}
+                viewedCase={state.viewedCase}
+                onView={(index) => dispatch({ type: 'viewCase', index })}
+              />
+              <p className={styles.tableHint}>👆 {t('level.tapRowHint')}</p>
+              {!guideOpen && (
+                <button type="button" className={styles.howLink} onClick={openGuide}>
+                  ❓ {t('level.howItWorks')}
+                </button>
+              )}
+            </>
           ) : (
             <p className={styles.resultsEmpty}>{t('level.resultsEmpty')}</p>
           )}
@@ -375,13 +424,29 @@ export function RowStrip({
   const cases = getTestCases(level);
   const testCase = cases[index];
   const tested = result?.cases[index];
+  const wrongCount = result ? result.cases.filter((testCase) => !testCase.passed).length : 0;
+  // After a test: is this row the problem, or is it fine while other rows are wrong?
+  const status = !tested
+    ? null
+    : result!.solved
+      ? 'solved'
+      : tested.passed
+        ? 'othersWrong'
+        : 'thisWrong';
   const inputs = level.sources.map((source) => `${source.id} = ${testCase.inputs[source.id]}`);
   const goals = level.bulbs.map(
     (bulb) => `${bulb.id} ${t(testCase.targets[bulb.id] === 1 ? 'level.mustOn' : 'level.mustOff')}`,
   );
 
   return (
-    <div className={styles.rowStrip} aria-live="polite">
+    <div
+      className={cx(
+        styles.rowStrip,
+        status === 'othersWrong' && styles.stripOthersWrong,
+        status === 'thisWrong' && styles.stripThisWrong,
+      )}
+      aria-live="polite"
+    >
       <p className={styles.rowText}>
         <span className={styles.rowNumber}>
           {t('level.rowLabel', { number: index + 1, total: cases.length })}
@@ -394,6 +459,14 @@ export function RowStrip({
           </span>
         )}
       </p>
+      {status === 'othersWrong' && (
+        <p className={cx(styles.rowStatus, styles.rowStatusWarn)}>
+          {t('level.rowOkOthersWrong', { count: wrongCount })}
+        </p>
+      )}
+      {status === 'thisWrong' && (
+        <p className={cx(styles.rowStatus, styles.rowStatusFail)}>{t('level.rowIsWrong')}</p>
+      )}
       <p className={styles.rowHelp}>{t('level.tapSwitches')}</p>
     </div>
   );
@@ -435,4 +508,24 @@ function bitMood(state: BoardState): BitMood {
 function messageTone(state: BoardState): string | undefined {
   if (!state.message) return undefined;
   return state.message.key === 'solved' ? styles.success : styles.warning;
+}
+
+/** Shakes the element once each time a test comes back wrong (not with reduced motion). */
+function useShakeOnFail(ref: RefObject<HTMLElement | null>, result: BoardState['result']) {
+  useEffect(() => {
+    const element = ref.current;
+    if (!result || result.solved || !element || typeof element.animate !== 'function') return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    element.animate(
+      [
+        { transform: 'translateX(0)' },
+        { transform: 'translateX(-10px)' },
+        { transform: 'translateX(9px)' },
+        { transform: 'translateX(-6px)' },
+        { transform: 'translateX(3px)' },
+        { transform: 'translateX(0)' },
+      ],
+      { duration: 420, easing: 'ease-out' },
+    );
+  }, [ref, result]);
 }

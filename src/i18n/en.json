@@ -89,7 +89,20 @@
     "hintCost": "This hint costs {{cost}} coins. You have {{coins}}.",
     "buyHint": "Buy hint · {{cost}} coins",
     "notEnoughCoins": "Not enough coins. Earn more by solving levels, passing lessons or doing SPM practice.",
-    "slotHidden": "Slot {{id}}, gate hidden by the boss"
+    "slotHidden": "Slot {{id}}, gate hidden by the boss",
+    "goalEveryRow": "Make {{bulbs}} match the goal column in every row of the truth table.",
+    "tapRowHint": "Tap a row to see it on the board.",
+    "howItWorks": "How do truth tables work?",
+    "rowOkOthersWrong_one": "✓ This row OK · {{count}} other row wrong",
+    "rowOkOthersWrong_other": "✓ This row OK · {{count}} other rows wrong",
+    "rowIsWrong": "✗ This row is wrong",
+    "banner": {
+      "notSolvedRows": "Not solved: {{passed}} of {{total}} rows correct",
+      "notSolved": "Not solved: look at the red bulb",
+      "solvedRows": "All {{total}} rows correct!",
+      "solved": "Circuit complete!",
+      "showRow": "Show row {{number}} →"
+    }
   },
   "hints": {
     "and": "and",
@@ -509,6 +522,14 @@
     "next": "Next",
     "back": "Back",
     "done": "Got it!"
+  },
+  "guide": {
+    "truthTable": {
+      "title": "Truth table level",
+      "step1": "This level checks EVERY row of the truth table, not just the row on the board.",
+      "step2": "Flip the switches (A, B…) to try each row before you test.",
+      "step3": "After testing, rows marked ✗ are wrong. Tap one to see it on the board and fix it."
+    }
   },
   "settings": {
     "title": "Settings",

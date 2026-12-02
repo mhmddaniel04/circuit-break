@@ -88,7 +88,19 @@
     "hintCost": "Petunjuk ini berharga {{cost}} syiling. Anda ada {{coins}}.",
     "buyHint": "Beli petunjuk · {{cost}} syiling",
     "notEnoughCoins": "Syiling tidak mencukupi. Dapatkan lagi dengan menyelesaikan tahap, lulus pelajaran atau latihan SPM.",
-    "slotHidden": "Slot {{id}}, get disembunyikan oleh bos"
+    "slotHidden": "Slot {{id}}, get disembunyikan oleh bos",
+    "goalEveryRow": "Jadikan {{bulbs}} sama dengan lajur matlamat dalam setiap baris jadual kebenaran.",
+    "tapRowHint": "Ketik satu baris untuk melihatnya pada papan.",
+    "howItWorks": "Bagaimana jadual kebenaran berfungsi?",
+    "rowOkOthersWrong": "✓ Baris ini OK · {{count}} baris lain salah",
+    "rowIsWrong": "✗ Baris ini salah",
+    "banner": {
+      "notSolvedRows": "Belum selesai: {{passed}} daripada {{total}} baris betul",
+      "notSolved": "Belum selesai: lihat mentol merah",
+      "solvedRows": "Semua {{total}} baris betul!",
+      "solved": "Litar lengkap!",
+      "showRow": "Tunjuk baris {{number}} →"
+    }
   },
   "hints": {
     "and": "dan",
@@ -508,6 +520,14 @@
     "next": "Seterusnya",
     "back": "Kembali",
     "done": "Faham!"
+  },
+  "guide": {
+    "truthTable": {
+      "title": "Tahap jadual kebenaran",
+      "step1": "Tahap ini menyemak SETIAP baris jadual kebenaran, bukan hanya baris pada papan.",
+      "step2": "Tukar suis (A, B…) untuk mencuba setiap baris sebelum anda menguji.",
+      "step3": "Selepas ujian, baris bertanda ✗ adalah salah. Ketik satu untuk melihatnya pada papan dan membaikinya."
+    }
   },
   "settings": {
     "title": "Tetapan",

@@ -20,6 +20,7 @@ export function CaseTable({ level, result, viewedCase, onView }: CaseTableProps)
   const { t } = useTranslation();
   const cases = getTestCases(level);
   if (cases.length < 2) return null;
+  const firstFailed = result ? result.cases.findIndex((testCase) => !testCase.passed) : -1;
 
   return (
     <div className={styles.wrapper}>
@@ -53,7 +54,12 @@ export function CaseTable({ level, result, viewedCase, onView }: CaseTableProps)
             return (
               <tr
                 key={index}
-                className={cx(styles.row, index === viewedCase && styles.viewed)}
+                className={cx(
+                  styles.row,
+                  tested && !tested.passed && styles.failRow,
+                  index === firstFailed && styles.firstFail,
+                  index === viewedCase && styles.viewed,
+                )}
                 onClick={() => onView(index)}
               >
                 {level.sources.map((source) => (
@@ -71,7 +77,13 @@ export function CaseTable({ level, result, viewedCase, onView }: CaseTableProps)
                       key={`${bulb.id}-yours`}
                       className={cx(actual && !actual.correct && styles.wrongValue)}
                     >
-                      {actual ? (actual.actual ?? '–') : '·'}
+                      {actual && !actual.correct ? (
+                        <span>{actual.actual ?? '–'}</span>
+                      ) : actual ? (
+                        (actual.actual ?? '–')
+                      ) : (
+                        '·'
+                      )}
                     </td>
                   );
                 })}

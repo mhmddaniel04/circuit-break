@@ -16,7 +16,7 @@ function renderLevel(levelId: string) {
     ],
     { initialEntries: [`/level/${levelId}`] },
   );
-  render(<RouterProvider router={router} />);
+  return render(<RouterProvider router={router} />);
 }
 
 function unlockAllLevels() {
@@ -39,7 +39,7 @@ describe('LevelPage', () => {
       levels: {},
       lessons: { 1: true, 2: true, 3: true, 4: true, 5: true },
     });
-    useSettingsStore.setState({ sound: false, colorBlind: false });
+    useSettingsStore.setState({ sound: false, colorBlind: false, guidesSeen: [] });
     usePlayerStore.getState().resetPlayer();
     clearHintCache();
   });
@@ -157,6 +157,67 @@ describe('LevelPage', () => {
       screen.getByRole('img', { name: /bulb Y is wrong \(must stay OFF\)/i }),
     ).toBeInTheDocument();
     expect(screen.getByText(/this row is wrong, so look at the red bulb/i)).toBeInTheDocument();
+  });
+
+  it('shows a big result banner after a wrong test, with a button to the next wrong row', () => {
+    unlockAllLevels();
+    renderLevel('w2-l1');
+    fireEvent.click(screen.getByRole('button', { name: /^OR/ }));
+    fireEvent.click(screen.getByRole('button', { name: /slot s1/i }));
+    fireEvent.click(screen.getByRole('button', { name: /test circuit/i }));
+
+    expect(screen.getByTestId('test-banner')).toHaveTextContent(/not solved: 2 of 4 rows correct/i);
+    // The row strip says this row is fine, but others are not.
+    expect(screen.getByText(/this row ok · 2 other rows wrong/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /show row 2 →/i }));
+    expect(screen.getByText(/row 2 of 4/i)).toBeInTheDocument();
+    expect(screen.getByText(/✗ this row is wrong/i)).toBeInTheDocument();
+    // From row 2, the button goes on to the next wrong row.
+    expect(screen.getByRole('button', { name: /show row 3 →/i })).toBeInTheDocument();
+  });
+
+  it('removes the banner when the board changes', () => {
+    unlockAllLevels();
+    renderLevel('w2-l1');
+    fireEvent.click(screen.getByRole('button', { name: /^OR/ }));
+    fireEvent.click(screen.getByRole('button', { name: /slot s1/i }));
+    fireEvent.click(screen.getByRole('button', { name: /test circuit/i }));
+    expect(screen.getByTestId('test-banner')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /slot s1/i })); // takes the gate off
+    expect(screen.queryByTestId('test-banner')).not.toBeInTheDocument();
+  });
+
+  it('says how many rows must match on a truth-table level', () => {
+    unlockAllLevels();
+    renderLevel('w2-l1');
+    expect(screen.getByText(/make y match the goal column in every row/i)).toBeInTheDocument();
+    expect(screen.getByText(/tap a row to see it on the board/i)).toBeInTheDocument();
+  });
+
+  it('shows the truth-table guide once, and again from "How do truth tables work?"', () => {
+    unlockAllLevels();
+    const { unmount } = renderLevel('w2-l1');
+    const guide = screen.getByRole('complementary', { name: /truth table level/i });
+    expect(guide).toHaveTextContent(/checks every row/i);
+    fireEvent.click(screen.getByRole('button', { name: /^next$/i }));
+    expect(guide).toHaveTextContent(/flip the switches/i);
+    fireEvent.click(screen.getByRole('button', { name: /^next$/i }));
+    expect(guide).toHaveTextContent(/marked ✗ are wrong/i);
+    fireEvent.click(screen.getByRole('button', { name: /got it/i }));
+    expect(screen.queryByRole('complementary', { name: /truth table level/i })).toBeNull();
+    expect(useSettingsStore.getState().guidesSeen).toContain('truthTable');
+    unmount();
+
+    renderLevel('w2-l3');
+    expect(screen.queryByRole('complementary', { name: /truth table level/i })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /how do truth tables work/i }));
+    expect(screen.getByRole('complementary', { name: /truth table level/i })).toBeInTheDocument();
+  });
+
+  it('does not show the truth-table guide on a level without a truth table', () => {
+    renderLevel('w1-l1');
+    expect(screen.queryByRole('complementary', { name: /truth table level/i })).toBeNull();
   });
 
   it('starts a truth-table level on a row where the bulb must be ON', () => {

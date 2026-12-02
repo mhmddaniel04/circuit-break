@@ -27,7 +27,7 @@ function fakeAudioContext() {
 describe('settings store', () => {
   beforeEach(() => {
     localStorage.clear();
-    useSettingsStore.setState({ sound: true, colorBlind: false });
+    useSettingsStore.setState({ sound: true, colorBlind: false, guidesSeen: [] });
   });
 
   it('starts with sound on and colour-blind mode off', () => {
@@ -40,7 +40,17 @@ describe('settings store', () => {
     expect(JSON.parse(localStorage.getItem('cb.settings')!).state).toEqual({
       sound: false,
       colorBlind: true,
+      guidesSeen: [],
     });
+  });
+
+  it('remembers a finished guide once', () => {
+    useSettingsStore.getState().markGuideSeen('truthTable');
+    useSettingsStore.getState().markGuideSeen('truthTable');
+    expect(useSettingsStore.getState().guidesSeen).toEqual(['truthTable']);
+    expect(JSON.parse(localStorage.getItem('cb.settings')!).state.guidesSeen).toEqual([
+      'truthTable',
+    ]);
   });
 });
 

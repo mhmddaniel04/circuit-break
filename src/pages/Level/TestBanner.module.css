@@ -1,0 +1,106 @@
+/* Sits over the top of the board. Big for a moment after a test, then a small badge. */
+.banner {
+  position: absolute;
+  top: var(--space-3);
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1) var(--space-2);
+  /* max-content: without it, left: 50% would squeeze the banner into a narrow column. */
+  width: max-content;
+  max-width: calc(100% - 2 * var(--space-3));
+  text-align: center;
+  font-weight: 800;
+  color: #fff;
+  border-radius: 16px;
+  box-shadow:
+    0 6px 0 rgba(0, 0, 0, 0.25),
+    0 12px 24px rgba(0, 0, 0, 0.25);
+  transform: translateX(-50%);
+  transition:
+    padding 0.3s ease,
+    font-size 0.3s ease,
+    top 0.3s ease;
+}
+
+.big {
+  padding: var(--space-3) var(--space-4);
+  font-size: 1.2rem;
+  animation: drop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.small {
+  top: var(--space-2);
+  padding: 4px var(--space-2);
+  font-size: 0.85rem;
+}
+
+.fail {
+  background: var(--signal-error);
+  border: 3px solid #ffb4ab;
+}
+
+.win {
+  background: var(--green);
+  border: 3px solid var(--signal-success);
+}
+
+.icon {
+  display: inline-grid;
+  place-items: center;
+  margin-right: 0.4em;
+  vertical-align: middle;
+  width: 1.6em;
+  height: 1.6em;
+  color: inherit;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 50%;
+}
+
+.text {
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.button {
+  padding: 4px 12px;
+  font: inherit;
+  font-size: 0.9em;
+  font-weight: 800;
+  color: var(--brown);
+  background: var(--cream);
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #fff;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -24px) scale(0.9);
+  }
+}
+
+@media (max-width: 600px) {
+  .big {
+    padding: var(--space-2) var(--space-3);
+    font-size: 0.95rem;
+  }
+
+  .small {
+    font-size: 0.75rem;
+  }
+}

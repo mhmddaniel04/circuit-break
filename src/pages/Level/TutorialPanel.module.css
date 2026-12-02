@@ -27,3 +27,25 @@
   justify-content: flex-end;
   gap: var(--space-2);
 }
+
+/* Compact layout for the truth-table guide: text and buttons side by side on wide screens. */
+.compact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+}
+
+.compact .step {
+  flex-basis: 100%;
+}
+
+.compact .text {
+  flex: 1 1 260px;
+  margin: 0;
+}
+
+.compact .actions {
+  margin-left: auto;
+}
