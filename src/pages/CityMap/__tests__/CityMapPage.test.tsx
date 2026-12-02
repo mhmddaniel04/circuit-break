@@ -75,6 +75,6 @@ describe('CityMapPage', () => {
     expect(screen.getByText('2 of 5 districts powered')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Signal Basics/ })).toHaveTextContent(/powered/i);
     const stars = 2 * (getLevelsByWorld(1).length + getLevelsByWorld(2).length);
-    expect(screen.getByText(`★ ${stars} / ${LEVELS.length * 3}`)).toBeInTheDocument();
+    expect(screen.getByText(`${stars} / ${LEVELS.length * 3}`)).toBeInTheDocument();
   });
 });

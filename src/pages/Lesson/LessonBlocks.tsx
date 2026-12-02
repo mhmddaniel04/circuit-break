@@ -1,11 +1,22 @@
 import { useTranslation } from 'react-i18next';
 import { GateCard } from '@/components/learning/GateCard';
 import { BitAvatar } from '@/components/ui/BitAvatar';
+import { IconTile, type IconName, type IconTone } from '@/components/ui/Icon';
 import type { LessonBlock } from '@/lessons';
 import { CircuitBlock } from './blocks/CircuitBlock';
 import styles from './blocks/blocks.module.css';
 import { FillTableBlock } from './blocks/FillTableBlock';
 import { PredictBlock } from './blocks/PredictBlock';
+
+/** The tile colour for each real-life example icon (blue if not listed). */
+const STORY_TONES: Partial<Record<IconName, IconTone>> = {
+  lightbulb: 'yellow',
+  moon: 'purple',
+  'lock-key': 'brown',
+  'bell-ringing': 'yellow',
+  siren: 'red',
+  stairs: 'orange',
+};
 
 /** Draws the blocks of one lesson step. Add a case here for each new block type. */
 export function LessonBlocks({ blocks, lang }: { blocks: LessonBlock[]; lang: 'en' | 'ms' }) {
@@ -22,16 +33,21 @@ export function LessonBlocks({ blocks, lang }: { blocks: LessonBlock[]; lang: 'e
       case 'tip':
         return (
           <aside key={index} className={styles.tip}>
-            <p className={styles.blockLabel}>💡 {t('lesson.remember')}</p>
+            <p className={styles.blockLabel}>
+              <IconTile name="lightbulb" tone="yellow" size="small" /> {t('lesson.remember')}
+            </p>
             <p className={styles.tipText}>{block.body[lang]}</p>
           </aside>
         );
       case 'story':
         return (
           <aside key={index} className={styles.story}>
-            <span className={styles.storyIcon} aria-hidden="true">
-              {block.icon}
-            </span>
+            <IconTile
+              name={block.icon}
+              tone={STORY_TONES[block.icon] ?? 'blue'}
+              size="large"
+              className={styles.storyIcon}
+            />
             <div>
               <p className={styles.blockLabel}>{t('lesson.realLife')}</p>
               <h3 className={styles.storyTitle}>{block.title[lang]}</h3>
@@ -42,7 +58,9 @@ export function LessonBlocks({ blocks, lang }: { blocks: LessonBlock[]; lang: 'e
       case 'fact':
         return (
           <aside key={index} className={styles.fact}>
-            <p className={styles.blockLabel}>🧠 {t('lesson.didYouKnow')}</p>
+            <p className={styles.blockLabel}>
+              <IconTile name="brain" tone="purple" size="small" /> {t('lesson.didYouKnow')}
+            </p>
             <p className={styles.factText}>{block.body[lang]}</p>
           </aside>
         );

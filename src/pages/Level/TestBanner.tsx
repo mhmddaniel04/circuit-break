@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { CheckResult } from '@/features/simulation';
 import { cx } from '@/lib/cx';
 import styles from './TestBanner.module.css';
+import { Icon } from '@/components/ui/Icon';
 
 /** How long the big banner stays before it shrinks into a small badge. */
 export const BANNER_SECONDS = 2.5;
@@ -55,7 +56,7 @@ export function TestBanner({ result, viewedCase, truthTable, onShowRow }: TestBa
     >
       <span className={styles.text}>
         <span className={styles.icon} aria-hidden="true">
-          {result.solved ? '✓' : '✗'}
+          <Icon name={result.solved ? 'check-bold' : 'x-bold'} />
         </span>
         {text}
       </span>

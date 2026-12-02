@@ -5,6 +5,7 @@ import { useProgressStore } from '@/features/progress';
 import { ACHIEVEMENTS, PlayerBar, usePlayerStore } from '@/features/rewards';
 import { cx } from '@/lib/cx';
 import styles from './AchievementsPage.module.css';
+import { Icon, IconTile } from '@/components/ui/Icon';
 
 /** Every badge, unlocked or still to earn, with progress towards each one. */
 export default function AchievementsPage() {
@@ -24,7 +25,7 @@ export default function AchievementsPage() {
     <main className={styles.page}>
       <header className={styles.header}>
         <Button variant="ghost" onClick={() => navigate('/')}>
-          ← {t('map.home')}
+          <Icon name="arrow-left" /> {t('map.home')}
         </Button>
         <h1 className={styles.title}>{t('rewards.badgesTitle')}</h1>
       </header>
@@ -41,9 +42,12 @@ export default function AchievementsPage() {
           const progress = Math.min(achievement.goal, achievement.progress(context));
           return (
             <li key={achievement.id} className={cx(styles.badge, when ? styles.on : styles.off)}>
-              <span className={styles.icon} aria-hidden="true">
-                {achievement.icon}
-              </span>
+              <IconTile
+                name={achievement.icon}
+                tone={achievement.tone}
+                size="large"
+                className={styles.icon}
+              />
               <h2 className={styles.badgeTitle}>
                 {t(`rewards.achievements.${achievement.id}.title`)}
               </h2>
@@ -54,7 +58,8 @@ export default function AchievementsPage() {
               </p>
               {when ? (
                 <p className={styles.date}>
-                  ✓ {t('rewards.unlockedOn', { date: dateFormat.format(new Date(when)) })}
+                  <Icon name="check-circle" />{' '}
+                  {t('rewards.unlockedOn', { date: dateFormat.format(new Date(when)) })}
                 </p>
               ) : (
                 <div className={styles.progress}>

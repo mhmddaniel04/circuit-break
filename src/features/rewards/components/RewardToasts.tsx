@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { IconTile } from '@/components/ui/Icon';
 import { ACHIEVEMENTS } from '../achievements';
-import { usePlayerStore } from '../playerStore';
+import { usePlayerStore, type Toast } from '../playerStore';
 import styles from './RewardToasts.module.css';
 
 const SHOW_FOR_MS = 4000;
@@ -22,11 +23,7 @@ export function RewardToasts() {
     <div className={styles.region} aria-live="polite">
       {toast && (
         <button type="button" className={styles.toast} onClick={dismiss}>
-          <span className={styles.icon} aria-hidden="true">
-            {toast.kind === 'achievement'
-              ? ACHIEVEMENTS.find((achievement) => achievement.id === toast.id)?.icon
-              : '⬆️'}
-          </span>
+          <ToastIcon toast={toast} />
           <span className={styles.text}>
             <span className={styles.label}>
               {t(toast.kind === 'achievement' ? 'rewards.unlocked' : 'rewards.rankUp')}
@@ -40,5 +37,18 @@ export function RewardToasts() {
         </button>
       )}
     </div>
+  );
+}
+
+/** The badge's own icon, or an arrow for a new rank. */
+function ToastIcon({ toast }: { toast: Toast }) {
+  const badge =
+    toast.kind === 'achievement'
+      ? ACHIEVEMENTS.find((achievement) => achievement.id === toast.id)
+      : undefined;
+  return badge ? (
+    <IconTile name={badge.icon} tone={badge.tone} />
+  ) : (
+    <IconTile name="arrow-fat-up" tone="green" />
   );
 }

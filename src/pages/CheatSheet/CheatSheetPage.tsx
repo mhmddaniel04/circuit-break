@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button';
 import { GateShape } from '@/features/board';
 import { GATE_ARITY, truthTable, type GateType } from '@/features/simulation';
 import styles from './CheatSheetPage.module.css';
+import { Icon } from '@/components/ui/Icon';
 
 const GATES: GateType[] = ['NOT', 'AND', 'OR', 'NAND', 'NOR', 'XOR'];
 const INPUT_NAMES = ['A', 'B'];
@@ -18,11 +19,11 @@ export default function CheatSheetPage() {
     <main className={styles.page}>
       <header className={styles.header}>
         <Button variant="ghost" className={styles.noPrint} onClick={() => navigate('/learn')}>
-          ← {t('practice.back')}
+          <Icon name="arrow-left" /> {t('practice.back')}
         </Button>
         <h1 className={styles.title}>{t('cheat.title')}</h1>
         <Button className={styles.noPrint} onClick={() => window.print()}>
-          🖨 {t('cheat.print')}
+          <Icon name="printer" /> {t('cheat.print')}
         </Button>
       </header>
       <p className={styles.subtitle}>{t('cheat.subtitle')}</p>
@@ -68,8 +69,7 @@ export default function CheatSheetPage() {
             </table>
 
             <p className={styles.example}>
-              <span aria-hidden="true">🌍 </span>
-              {t(`cheat.gates.${gate}.example`)}
+              <Icon name="globe" /> {t(`cheat.gates.${gate}.example`)}
             </p>
           </section>
         ))}

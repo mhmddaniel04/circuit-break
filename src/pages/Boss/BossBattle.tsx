@@ -30,6 +30,7 @@ import { useKeyboardShortcuts } from '@/lib/useKeyboardShortcuts';
 import { RowStrip, messageText } from '../Level/LevelView';
 import { useLevelSounds } from '../Level/useLevelSounds';
 import styles from './BossBattle.module.css';
+import { Icon, IconTile } from '@/components/ui/Icon';
 
 type Status = 'intro' | 'fight' | 'won' | 'lost';
 
@@ -159,7 +160,7 @@ export function BossBattle({ world, onRestart }: { world: number; onRestart: () 
     <main className={styles.page}>
       <header className={styles.header}>
         <Button variant="ghost" onClick={() => navigate('/worlds')}>
-          ← {t('level.back')}
+          <Icon name="arrow-left" /> {t('level.back')}
         </Button>
         <div className={styles.titleBlock}>
           <p className={styles.kicker}>{t('boss.kicker', { world })}</p>
@@ -176,19 +177,29 @@ export function BossBattle({ world, onRestart }: { world: number; onRestart: () 
             </h2>
             <p className={styles.taunt}>“{t(`boss.bosses.${boss.id}.taunt`)}”</p>
             <ul className={styles.rules}>
-              <li>⚡ {t('boss.ruleAttack', { hp: BOSS_HP })}</li>
-              <li>💥 {t('boss.ruleCritical')}</li>
               <li>
-                ⏳{' '}
+                <IconTile name="lightning" tone="yellow" size="small" />{' '}
+                {t('boss.ruleAttack', { hp: BOSS_HP })}
+              </li>
+              <li>
+                <IconTile name="bomb" tone="red" size="small" /> {t('boss.ruleCritical')}
+              </li>
+              <li>
+                <IconTile name="hourglass-medium" tone="brown" size="small" />{' '}
                 {t('boss.ruleClock', { time: formatTime(timeLimit), seconds: WRONG_TEST_PENALTY })}
               </li>
               {boss.confusion && (
-                <li>📺 {t('boss.ruleConfusion', { seconds: boss.confusion.hide })}</li>
+                <li>
+                  <IconTile name="television" tone="purple" size="small" />{' '}
+                  {t('boss.ruleConfusion', { seconds: boss.confusion.hide })}
+                </li>
               )}
-              <li>🚫 {t('boss.ruleNoHints')}</li>
+              <li>
+                <IconTile name="prohibit" tone="red" size="small" /> {t('boss.ruleNoHints')}
+              </li>
             </ul>
             <Button className={styles.fight} onClick={start}>
-              ⚔️ {t('boss.fight')}
+              <Icon name="sword" /> {t('boss.fight')}
             </Button>
           </div>
         </section>
@@ -244,7 +255,7 @@ export function BossBattle({ world, onRestart }: { world: number; onRestart: () 
               </Button>
               {nextDistrict && (
                 <Button onClick={() => navigate(`/level/${nextDistrict.id}`)}>
-                  {t('boss.nextDistrict')} →
+                  {t('boss.nextDistrict')} <Icon name="arrow-right" />
                 </Button>
               )}
             </div>
@@ -264,7 +275,9 @@ export function BossBattle({ world, onRestart }: { world: number; onRestart: () 
               <Button variant="secondary" onClick={() => navigate('/worlds')}>
                 {t('level.worldMap')}
               </Button>
-              <Button onClick={onRestart}>⚔️ {t('boss.retry')}</Button>
+              <Button onClick={onRestart}>
+                <Icon name="sword" /> {t('boss.retry')}
+              </Button>
             </div>
           </div>
         </div>
@@ -357,10 +370,10 @@ function RoundBoard({ level, round, hideGates, disabled, title, onTest }: RoundB
             onClick={() => dispatch({ type: 'undo' })}
             disabled={state.history.length === 0 || disabled}
           >
-            ↶ {t('level.undo')}
+            <Icon name="arrow-u-up-left" /> {t('level.undo')}
           </Button>
           <Button className={styles.attack} onClick={test} disabled={disabled}>
-            ⚡ {t('boss.attack')}
+            <Icon name="lightning" /> {t('boss.attack')}
           </Button>
         </div>
       </div>

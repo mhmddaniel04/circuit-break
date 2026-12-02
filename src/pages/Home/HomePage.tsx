@@ -17,6 +17,7 @@ import { LEVELS } from '@/levels';
 import { cx } from '@/lib/cx';
 import { prefersReducedMotion } from '@/lib/motion';
 import styles from './HomePage.module.css';
+import { Icon, IconTile } from '@/components/ui/Icon';
 
 /** How long the city zooms in before the map opens. Matches the zoom animation in the CSS. */
 export const ZOOM_IN_MS = 650;
@@ -72,7 +73,7 @@ export default function HomePage() {
         <PlayerBar />
         <span className={styles.spacer} />
         <p className={styles.chip} title={t('home.stars', { earned, total })}>
-          <span aria-hidden="true">★</span> {earned} / {total}
+          <Icon name="star" tone="yellow" /> {earned} / {total}
         </p>
         <button
           type="button"
@@ -101,10 +102,23 @@ export default function HomePage() {
               </span>
             </button>
             <button type="button" className={styles.daily} onClick={() => navigate('/daily')}>
-              <span className={styles.dailyLabel}>📅 {t('home.daily')}</span>
+              <span className={styles.dailyLabel}>
+                <IconTile name="calendar-check" tone="blue" size="small" /> {t('home.daily')}
+              </span>
               <span className={styles.dailyStatus}>
-                {dailyDone ? `✓ ${t('home.dailyDone')}` : t('home.dailyNew')}
-                {streak > 0 && ` · 🔥 ${t('daily.streak', { count: streak })}`}
+                {dailyDone ? (
+                  <>
+                    <Icon name="check-circle" /> {t('home.dailyDone')}
+                  </>
+                ) : (
+                  t('home.dailyNew')
+                )}
+                {streak > 0 && (
+                  <>
+                    {' · '}
+                    <Icon name="fire" tone="orange" /> {t('daily.streak', { count: streak })}
+                  </>
+                )}
               </span>
             </button>
             <div className={styles.secondary}>

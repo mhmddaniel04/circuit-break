@@ -23,7 +23,7 @@
         },
         {
           "type": "story",
-          "icon": "💡",
+          "icon": "lightbulb",
           "title": {
             "en": "A light switch",
             "ms": "Suis lampu"
@@ -68,7 +68,7 @@
         },
         {
           "type": "story",
-          "icon": "🌙",
+          "icon": "moon",
           "title": {
             "en": "An automatic night light",
             "ms": "Lampu malam automatik"

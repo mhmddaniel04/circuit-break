@@ -64,7 +64,7 @@
         },
         {
           "type": "story",
-          "icon": "🪜",
+          "icon": "stairs",
           "title": {
             "en": "A stair light",
             "ms": "Lampu tangga"

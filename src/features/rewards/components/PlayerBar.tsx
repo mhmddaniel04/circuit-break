@@ -4,6 +4,7 @@ import { ACHIEVEMENTS } from '../achievements';
 import { usePlayerStore } from '../playerStore';
 import { getRank } from '../ranks';
 import styles from './PlayerBar.module.css';
+import { Icon } from '@/components/ui/Icon';
 
 /** Rank, XP towards the next rank, coins and badges: the player's card on the home screen. */
 export function PlayerBar() {
@@ -51,7 +52,7 @@ export function PlayerBar() {
         <span aria-hidden="true">{coins}</span>
       </Link>
       <Link to="/achievements" className={styles.chip}>
-        <span aria-hidden="true">🏆</span>{' '}
+        <Icon name="trophy" tone="yellow" />{' '}
         {t('rewards.badgesCount', { count: badges, total: ACHIEVEMENTS.length })}
       </Link>
     </div>

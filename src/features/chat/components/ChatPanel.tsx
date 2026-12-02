@@ -7,6 +7,7 @@ import { prefersReducedMotion } from '@/lib/motion';
 import { MAX_QUESTION_LENGTH } from '../chatSchema';
 import { useChat } from '../useChat';
 import styles from './ChatPanel.module.css';
+import { Icon } from '@/components/ui/Icon';
 
 interface ChatPanelProps {
   /** The lesson being read, or null on the gate reference page. */
@@ -116,7 +117,7 @@ export function ChatPanel({ world }: ChatPanelProps) {
               aria-label={t('chat.close')}
               onClick={close}
             >
-              ✕
+              <Icon name="x-bold" />
             </button>
           </header>
 

@@ -17,6 +17,7 @@ import { rewardPracticeSolved } from '@/features/rewards';
 import type { Bit } from '@/features/simulation';
 import { cx } from '@/lib/cx';
 import styles from './PracticePage.module.css';
+import { Icon } from '@/components/ui/Icon';
 
 const newSeed = () => Math.floor(Math.random() * 2 ** 31);
 
@@ -39,7 +40,7 @@ export default function PracticePage() {
     <main className={styles.page}>
       <header className={styles.header}>
         <Button variant="ghost" onClick={() => navigate('/learn')}>
-          ← {t('practice.back')}
+          <Icon name="arrow-left" /> {t('practice.back')}
         </Button>
         <h1 className={styles.title}>{t('practice.title')}</h1>
         <p className={styles.score}>{t('practice.solved', { count: solved })}</p>
@@ -200,7 +201,13 @@ function QuestionCard({ difficulty, seed, number, onSolved, onNext }: QuestionCa
       <p className={styles.result} aria-live="polite">
         {checked &&
           !revealed &&
-          (wrong === 0 ? `🎉 ${t('practice.allCorrect')}` : t('practice.wrong', { count: wrong }))}
+          (wrong === 0 ? (
+            <>
+              <Icon name="confetti" tone="orange" /> {t('practice.allCorrect')}
+            </>
+          ) : (
+            t('practice.wrong', { count: wrong })
+          ))}
       </p>
 
       <div className={styles.actions}>
@@ -214,7 +221,9 @@ function QuestionCard({ difficulty, seed, number, onSolved, onNext }: QuestionCa
             </Button>
           </>
         )}
-        <Button onClick={onNext}>{t('practice.next')} →</Button>
+        <Button onClick={onNext}>
+          {t('practice.next')} <Icon name="arrow-right" />
+        </Button>
       </div>
 
       {(revealed || (checked && wrong === 0)) && (

@@ -357,12 +357,13 @@
   fill: var(--signal-error);
 }
 
-.badgeCorrect text,
-.badgeWrong text {
-  fill: var(--cream);
-  font-size: 14px;
-  font-weight: 700;
-  text-anchor: middle;
+.badgeCorrect svg,
+.badgeWrong svg {
+  color: var(--cream);
+}
+
+.lockIcon {
+  color: var(--cream);
 }
 
 /* ---------- Colour-blind mode ---------- */

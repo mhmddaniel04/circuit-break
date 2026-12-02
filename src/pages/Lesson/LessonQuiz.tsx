@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/Button';
 import { passMark, type Lesson } from '@/lessons';
 import { cx } from '@/lib/cx';
 import styles from './LessonQuiz.module.css';
+import { Icon, IconTile } from '@/components/ui/Icon';
 
 interface LessonQuizProps {
   lesson: Lesson;
@@ -56,7 +57,11 @@ export function LessonQuiz({ lesson, lang, onPass, passedActions, onReview }: Le
     return (
       <section className={cx(styles.result, passed ? styles.passed : styles.failed)}>
         <p className={styles.resultIcon} aria-hidden="true">
-          {passed ? '🎉' : '📖'}
+          {passed ? (
+            <IconTile name="confetti" tone="orange" size="large" />
+          ) : (
+            <IconTile name="book-open" tone="blue" size="large" />
+          )}
         </p>
         <h2 className={styles.resultTitle}>
           {t(passed ? 'lesson.passedTitle' : 'lesson.failedTitle')}
@@ -115,7 +120,15 @@ export function LessonQuiz({ lesson, lang, onPass, passedActions, onReview }: Le
         {answered && (
           <div className={cx(styles.feedback, right ? styles.feedbackRight : styles.feedbackWrong)}>
             <p className={styles.feedbackTitle}>
-              {right ? `✓ ${t('lesson.correct')}` : `✗ ${t('lesson.wrong')}`}
+              {right ? (
+                <>
+                  <Icon name="check-circle" variant="duotone" /> {t('lesson.correct')}
+                </>
+              ) : (
+                <>
+                  <Icon name="x-circle" variant="duotone" /> {t('lesson.wrong')}
+                </>
+              )}
             </p>
             <p className={styles.feedbackText}>{question.explain[lang]}</p>
           </div>
@@ -125,7 +138,13 @@ export function LessonQuiz({ lesson, lang, onPass, passedActions, onReview }: Le
       {answered && (
         <div className={styles.actions}>
           <Button onClick={next}>
-            {isLast ? t('lesson.seeResult') : `${t('lesson.nextQuestion')} →`}
+            {isLast ? (
+              t('lesson.seeResult')
+            ) : (
+              <>
+                {t('lesson.nextQuestion')} <Icon name="arrow-right" />
+              </>
+            )}
           </Button>
         </div>
       )}

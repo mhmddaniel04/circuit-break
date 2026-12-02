@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/Button';
 import { CoinChip, SKINS, usePlayerStore } from '@/features/rewards';
 import { cx } from '@/lib/cx';
 import styles from './SkinsPage.module.css';
+import { Icon } from '@/components/ui/Icon';
 
 /** The coin shop: board themes to buy and put on. */
 export default function SkinsPage() {
@@ -19,7 +20,7 @@ export default function SkinsPage() {
     <main className={styles.page}>
       <header className={styles.header}>
         <Button variant="ghost" onClick={() => navigate('/')}>
-          ← {t('map.home')}
+          <Icon name="arrow-left" /> {t('map.home')}
         </Button>
         <h1 className={styles.title}>{t('skins.title')}</h1>
         <CoinChip coins={coins} />
@@ -54,7 +55,9 @@ export default function SkinsPage() {
               </svg>
               <h2 className={styles.name}>{t(`skins.names.${skin.id}`)}</h2>
               {inUse ? (
-                <p className={styles.status}>✓ {t('skins.inUse')}</p>
+                <p className={styles.status}>
+                  <Icon name="check-circle" /> {t('skins.inUse')}
+                </p>
               ) : isOwned ? (
                 <Button variant="secondary" onClick={() => wearSkin(skin.id)}>
                   {t('skins.use')}

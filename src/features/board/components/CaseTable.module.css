@@ -118,3 +118,15 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+@media (min-width: 900px) and (max-height: 760px) {
+  .table th,
+  .table td {
+    padding: 4px 6px;
+  }
+
+  .caption {
+    font-size: 1.3rem;
+    padding-bottom: var(--space-1);
+  }
+}

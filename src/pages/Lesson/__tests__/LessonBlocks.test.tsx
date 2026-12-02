@@ -12,7 +12,7 @@ function renderBlocks(blocks: LessonBlock[]) {
 describe('LessonBlocks', () => {
   it('shows story, fact and Bit blocks', () => {
     renderBlocks([
-      { type: 'story', icon: '🚗', title: t('Starting a car'), body: t('Key AND brake.') },
+      { type: 'story', icon: 'car', title: t('Starting a car'), body: t('Key AND brake.') },
       { type: 'fact', body: t('Boole wrote about logic in 1854.') },
       { type: 'bit', body: t('Hi there!') },
     ]);

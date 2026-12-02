@@ -132,7 +132,7 @@
 
 .toolIcon {
   grid-row: 1 / 3;
-  font-size: 2.4rem;
+  align-self: center;
 }
 
 .toolName {

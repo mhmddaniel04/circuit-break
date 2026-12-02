@@ -66,7 +66,7 @@ test('a player solves level 1, earns 3 stars and unlocks level 2 @mobile', async
 
   // Progress survives a page refresh.
   await page.reload();
-  await expect(page.getByText('★ 3 /')).toBeVisible();
+  await expect(page.getByText('3 / 90')).toBeVisible();
 });
 
 test('a wrong circuit shows which cases fail', async ({ page }) => {

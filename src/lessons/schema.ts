@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { ICON_DATA, type IconName } from '@/components/ui/icons/iconData';
 import { GATE_ARITY, GATE_TYPES } from '@/features/simulation';
 
 const localizedText = z.object({ en: z.string().min(1), ms: z.string().min(1) });
@@ -11,10 +12,12 @@ const blockSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('text'), body: localizedText }),
   /** A highlighted "Remember" box. */
   z.object({ type: z.literal('tip'), body: localizedText }),
-  /** A real-life example card with a big emoji icon. */
+  /** A real-life example card with a big icon (a name from the game's icon set, e.g. "car"). */
   z.object({
     type: z.literal('story'),
-    icon: z.string().min(1).max(8),
+    icon: z.custom<IconName>((name) => typeof name === 'string' && name in ICON_DATA, {
+      message: 'Unknown icon name',
+    }),
     title: localizedText,
     body: localizedText,
   }),

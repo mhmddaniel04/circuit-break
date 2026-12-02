@@ -20,7 +20,7 @@ test('hints 1 and 2 are instant, hint 3 comes from Bit, and they cost coins not 
   });
 
   await page.goto('/level/w1-l1');
-  await page.getByRole('button', { name: /^💡 Hint/ }).click();
+  await page.getByRole('button', { name: /^Hint/ }).click();
   await expect(page.getByText(/costs 5 coins\. you have 30/i)).toBeVisible();
   await page.getByRole('button', { name: /buy hint · 5 coins/i }).click();
   await expect(page.getByText(/which gate turns 1 into 0/i)).toBeVisible();
@@ -47,7 +47,7 @@ test("without the AI service, Bit still gives every hint from the game's own ans
     route.fulfill({ status: 503, json: { error: 'not_configured' } }),
   );
   await page.goto('/level/w1-l1');
-  await page.getByRole('button', { name: /^💡 Hint/ }).click();
+  await page.getByRole('button', { name: /^Hint/ }).click();
   await page.getByRole('button', { name: /buy hint/i }).click();
   await page.getByRole('button', { name: /another hint · 10/i }).click();
   await page.getByRole('button', { name: /another hint · 15/i }).click();
@@ -59,7 +59,7 @@ test('a hint never hangs: a silent AI falls back after the time limit', async ({
   await page.route('**/api/hint', () => new Promise(() => {}));
   await page.goto('/level/w1-l1');
   await page.clock.install();
-  await page.getByRole('button', { name: /^💡 Hint/ }).click();
+  await page.getByRole('button', { name: /^Hint/ }).click();
   await page.getByRole('button', { name: /buy hint/i }).click();
   await page.getByRole('button', { name: /another hint · 10/i }).click();
   await page.getByRole('button', { name: /another hint · 15/i }).click();

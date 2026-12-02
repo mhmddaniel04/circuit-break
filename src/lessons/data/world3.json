@@ -35,7 +35,7 @@
       "blocks": [
         {
           "type": "story",
-          "icon": "🔔",
+          "icon": "bell-ringing",
           "title": {
             "en": "A doorbell with two buttons",
             "ms": "Loceng pintu dengan dua butang"
@@ -47,7 +47,7 @@
         },
         {
           "type": "story",
-          "icon": "🚨",
+          "icon": "siren",
           "title": {
             "en": "A car alarm",
             "ms": "Penggera kereta"

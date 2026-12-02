@@ -11,6 +11,7 @@ import { cx } from '@/lib/cx';
 import { LessonBlocks } from './LessonBlocks';
 import styles from './LessonPage.module.css';
 import { LessonQuiz } from './LessonQuiz';
+import { Icon } from '@/components/ui/Icon';
 
 export default function LessonPage() {
   const { world = '' } = useParams();
@@ -61,7 +62,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
     <main className={styles.page}>
       <header className={styles.header}>
         <Button variant="ghost" onClick={() => navigate('/worlds')}>
-          ← {t('level.worldMap')}
+          <Icon name="arrow-left" /> {t('level.worldMap')}
         </Button>
         <div className={styles.titleBlock}>
           <p className={styles.label}>{t('lesson.label', { number: lesson.world })}</p>
@@ -109,7 +110,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
                   </Button>
                   {firstLevel && (
                     <Button onClick={() => navigate(`/level/${firstLevel.id}`)}>
-                      {t('lesson.playFirst')} →
+                      {t('lesson.playFirst')} <Icon name="arrow-right" />
                     </Button>
                   )}
                 </>
@@ -127,12 +128,18 @@ function LessonView({ lesson }: { lesson: Lesson }) {
                 onClick={() => setStage(stage - 1)}
                 disabled={stage === 0}
               >
-                ← {t('lesson.previous')}
+                <Icon name="arrow-left" /> {t('lesson.previous')}
               </Button>
               <Button onClick={() => setStage(stage + 1)}>
-                {stage === lesson.steps.length - 1
-                  ? `${t('lesson.startQuiz')} →`
-                  : `${t('lesson.next')} →`}
+                {stage === lesson.steps.length - 1 ? (
+                  <>
+                    {t('lesson.startQuiz')} <Icon name="arrow-right" />
+                  </>
+                ) : (
+                  <>
+                    {t('lesson.next')} <Icon name="arrow-right" />
+                  </>
+                )}
               </Button>
             </nav>
           </>

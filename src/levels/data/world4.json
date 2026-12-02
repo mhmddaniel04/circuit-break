@@ -43,8 +43,8 @@
     "order": 2,
     "title": { "en": "Locked In", "ms": "Terkunci" },
     "concept": {
-      "en": "A gate with a lock 🔒 cannot be changed. Build the rest of the circuit around it.",
-      "ms": "Get berkunci 🔒 tidak boleh ditukar. Bina bahagian litar yang lain di sekelilingnya."
+      "en": "A locked gate (it shows a lock icon) cannot be changed. Build the rest of the circuit around it.",
+      "ms": "Get berkunci (ada ikon mangga) tidak boleh ditukar. Bina bahagian litar yang lain di sekelilingnya."
     },
     "hint": {
       "en": "The locked NOT already flips A. Which gate joins NOT A with B to match the table?",

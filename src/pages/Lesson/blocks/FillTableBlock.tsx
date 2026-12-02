@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/Button';
 import { GATE_ARITY, truthTable, type Bit, type GateType } from '@/features/simulation';
 import { cx } from '@/lib/cx';
 import styles from './blocks.module.css';
+import { Icon, IconTile } from '@/components/ui/Icon';
 
 const INPUT_NAMES = ['A', 'B'];
 
@@ -28,7 +29,10 @@ export function FillTableBlock({ gate }: { gate: GateType }) {
 
   return (
     <section className={styles.fill} aria-label={t('lesson.fillTitle', { gate })}>
-      <p className={styles.blockLabel}>✏️ {t('lesson.fillTitle', { gate })}</p>
+      <p className={styles.blockLabel}>
+        <IconTile name="pencil-simple" tone="green" size="small" />{' '}
+        {t('lesson.fillTitle', { gate })}
+      </p>
       <p className={styles.fillHelp}>{t('lesson.fillHelp')}</p>
 
       <table className={styles.table}>
@@ -69,7 +73,11 @@ export function FillTableBlock({ gate }: { gate: GateType }) {
                   </button>
                   {checked && (
                     <span className={styles.mark} aria-hidden="true">
-                      {isRight ? '✓' : '✗'}
+                      {isRight ? (
+                        <Icon name="check-bold" label="✓" />
+                      ) : (
+                        <Icon name="x-bold" label="✗" />
+                      )}
                     </span>
                   )}
                 </td>
@@ -85,9 +93,13 @@ export function FillTableBlock({ gate }: { gate: GateType }) {
         </Button>
         <p className={styles.fillResult} aria-live="polite">
           {checked &&
-            (wrong === 0
-              ? `🎉 ${t('lesson.fillPerfect')}`
-              : t('lesson.fillWrong', { count: wrong }))}
+            (wrong === 0 ? (
+              <>
+                <Icon name="confetti" tone="orange" /> {t('lesson.fillPerfect')}
+              </>
+            ) : (
+              t('lesson.fillWrong', { count: wrong })
+            ))}
         </p>
       </div>
     </section>

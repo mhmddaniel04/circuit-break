@@ -6,6 +6,7 @@ import { getLevel, isBossLevel, LEVELS } from '@/levels';
 import { BossBattle } from '../Boss/BossBattle';
 import styles from './LevelPage.module.css';
 import { LevelView } from './LevelView';
+import { Icon } from '@/components/ui/Icon';
 
 export default function LevelPage() {
   return (
@@ -78,7 +79,7 @@ function Notice({ text, link }: { text: string; link?: { to: string; label: stri
       <p className={styles.message}>{text}</p>
       {link && (
         <Link to={link.to} className={styles.mapLink}>
-          📖 {link.label}
+          <Icon name="book-open" /> {link.label}
         </Link>
       )}
       <Link to="/worlds" className={styles.mapLink}>

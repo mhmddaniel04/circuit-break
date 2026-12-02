@@ -6,6 +6,7 @@ import { BOSS_HP, type Attack, type ConfusionState } from '../battle';
 import type { Boss } from '../bosses';
 import { BossMonster } from './BossMonster';
 import styles from './BattleArena.module.css';
+import { Icon } from '@/components/ui/Icon';
 
 interface BattleArenaProps {
   boss: Boss;
@@ -39,7 +40,9 @@ export function BattleArena({
     <section className={cx(styles.arena, danger && styles.danger)} aria-label={t('boss.arena')}>
       <div className={styles.hud}>
         <div className={styles.hpBlock}>
-          <span className={styles.name}>👾 {name}</span>
+          <span className={styles.name}>
+            <Icon name="ghost" /> {name}
+          </span>
           <span
             className={styles.hpBar}
             role="progressbar"
@@ -59,7 +62,7 @@ export function BattleArena({
           role="timer"
           aria-label={t('boss.timeLeft', { time: formatTime(Math.max(0, timeLeft)) })}
         >
-          ⏳ {formatTime(Math.max(0, Math.ceil(timeLeft)))}
+          <Icon name="hourglass-medium" /> {formatTime(Math.max(0, Math.ceil(timeLeft)))}
         </p>
       </div>
 
@@ -108,8 +111,16 @@ export function BattleArena({
       </div>
 
       <p className={styles.status} aria-live="assertive">
-        {confusion === 'warning' && `⚠️ ${t('boss.confusionWarning', { name })}`}
-        {confusion === 'confused' && `📺 ${t('boss.confused')}`}
+        {confusion === 'warning' && (
+          <>
+            <Icon name="warning" /> {t('boss.confusionWarning', { name })}
+          </>
+        )}
+        {confusion === 'confused' && (
+          <>
+            <Icon name="television" /> {t('boss.confused')}
+          </>
+        )}
       </p>
     </section>
   );

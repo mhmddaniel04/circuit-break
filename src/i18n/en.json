@@ -93,16 +93,20 @@
     "goalEveryRow": "Make {{bulbs}} match the goal column in every row of the truth table.",
     "tapRowHint": "Tap a row to see it on the board.",
     "howItWorks": "How do truth tables work?",
-    "rowOkOthersWrong_one": "✓ This row OK · {{count}} other row wrong",
-    "rowOkOthersWrong_other": "✓ This row OK · {{count}} other rows wrong",
-    "rowIsWrong": "✗ This row is wrong",
+    "rowOkOthersWrong_one": "This row OK · {{count}} other row wrong",
+    "rowOkOthersWrong_other": "This row OK · {{count}} other rows wrong",
+    "rowIsWrong": "This row is wrong",
     "banner": {
       "notSolvedRows": "Not solved: {{passed}} of {{total}} rows correct",
       "notSolved": "Not solved: look at the red bulb",
       "solvedRows": "All {{total}} rows correct!",
       "solved": "Circuit complete!",
       "showRow": "Show row {{number}} →"
-    }
+    },
+    "sidePanel": "Goal and truth table",
+    "hidePanel": "Hide",
+    "rowsCorrect": "{{passed}} / {{total}} rows correct",
+    "rowsUntested": "{{total}} rows to check"
   },
   "hints": {
     "and": "and",

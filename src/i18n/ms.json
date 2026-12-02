@@ -92,15 +92,19 @@
     "goalEveryRow": "Jadikan {{bulbs}} sama dengan lajur matlamat dalam setiap baris jadual kebenaran.",
     "tapRowHint": "Ketik satu baris untuk melihatnya pada papan.",
     "howItWorks": "Bagaimana jadual kebenaran berfungsi?",
-    "rowOkOthersWrong": "✓ Baris ini OK · {{count}} baris lain salah",
-    "rowIsWrong": "✗ Baris ini salah",
+    "rowOkOthersWrong": "Baris ini OK · {{count}} baris lain salah",
+    "rowIsWrong": "Baris ini salah",
     "banner": {
       "notSolvedRows": "Belum selesai: {{passed}} daripada {{total}} baris betul",
       "notSolved": "Belum selesai: lihat mentol merah",
       "solvedRows": "Semua {{total}} baris betul!",
       "solved": "Litar lengkap!",
       "showRow": "Tunjuk baris {{number}} →"
-    }
+    },
+    "sidePanel": "Matlamat dan jadual kebenaran",
+    "hidePanel": "Sorok",
+    "rowsCorrect": "{{passed}} / {{total}} baris betul",
+    "rowsUntested": "{{total}} baris untuk disemak"
   },
   "hints": {
     "and": "dan",

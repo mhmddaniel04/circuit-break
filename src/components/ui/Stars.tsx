@@ -1,5 +1,6 @@
 import { cx } from '@/lib/cx';
 import styles from './Stars.module.css';
+import { Icon } from '@/components/ui/Icon';
 
 interface StarsProps {
   /** How many stars are earned (0 to 3). */
@@ -20,7 +21,7 @@ export function Stars({ count, size = 'small', animated = false, label }: StarsP
           style={animated ? { animationDelay: `${star * 0.2}s` } : undefined}
           aria-hidden="true"
         >
-          ★
+          <Icon name="star" />
         </span>
       ))}
     </span>

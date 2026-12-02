@@ -3,6 +3,7 @@ import { BitAvatar } from '@/components/ui/BitAvatar';
 import { Button } from '@/components/ui/Button';
 import type { Hint } from '../useHints';
 import styles from './HintPanel.module.css';
+import { Icon } from '@/components/ui/Icon';
 
 interface HintPanelProps {
   hints: Hint[];
@@ -46,7 +47,7 @@ export function HintPanel({
           (canAskMore ? (
             <>
               <Button variant="secondary" onClick={onAskMore} disabled={!canAfford}>
-                💡 {t('level.anotherHint', { cost: nextCost })}
+                <Icon name="lightbulb" /> {t('level.anotherHint', { cost: nextCost })}
               </Button>
               {!canAfford && <p className={styles.error}>{t('level.notEnoughCoins')}</p>}
             </>

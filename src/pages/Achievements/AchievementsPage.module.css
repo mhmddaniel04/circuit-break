@@ -62,22 +62,18 @@
 }
 
 .icon {
-  display: grid;
-  place-items: center;
-  width: 76px;
-  height: 76px;
-  margin-bottom: var(--space-1);
-  font-size: 2.4rem;
-  background: var(--yellow);
-  border-radius: 50%;
-  box-shadow:
-    0 5px 0 #c48a00,
-    inset 0 -6px 0 rgba(0, 0, 0, 0.08);
+  margin-bottom: var(--space-2);
+}
+
+/* A bigger 2.5D tile on the badge page. */
+.badge .icon {
+  width: 72px;
+  height: 72px;
+  font-size: 36px;
+  border-radius: 20px;
 }
 
 .off .icon {
-  background: #d9cdb2;
-  box-shadow: 0 5px 0 #b9ab8c;
   filter: grayscale(1);
   opacity: 0.6;
 }

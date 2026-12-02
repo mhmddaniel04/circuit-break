@@ -23,6 +23,7 @@ import {
 } from '../layout';
 import styles from './Board.module.css';
 import { GateShape } from './GateShape';
+import { ICON_DATA, type IconName } from '@/components/ui/icons/iconData';
 
 /** How thick the board slab looks, in SVG units. */
 const SLAB = 14;
@@ -271,8 +272,18 @@ export function Board({
             )}
             {gate && (
               <text className={styles.label} y={SLOT_HALF_HEIGHT + 20}>
-                {hideGates ? '?' : slot.fixedGate ? `🔒 ${gate}` : gate}
+                {hideGates ? '?' : gate}
               </text>
+            )}
+            {gate && !hideGates && slot.fixedGate && (
+              // Lock icon to the left of the gate name: this gate cannot be changed.
+              <SvgIcon
+                name="lock-simple"
+                className={styles.lockIcon}
+                x={-gate.length * 5.5 - 20}
+                y={SLOT_HALF_HEIGHT + 7}
+                size={15}
+              />
             )}
           </g>
         );
@@ -342,7 +353,12 @@ export function Board({
                 transform={`translate(${BULB_RADIUS} ${-BULB_RADIUS})`}
               >
                 <circle r={11} />
-                <text dy="0.35em">{bulbResult.correct ? '✓' : '✗'}</text>
+                <SvgIcon
+                  name={bulbResult.correct ? 'check-bold' : 'x-bold'}
+                  x={-7}
+                  y={-7}
+                  size={14}
+                />
               </g>
             )}
           </g>
@@ -375,5 +391,35 @@ function Chip({ gate, locked, hidden }: { gate: GateType; locked: boolean; hidde
         </g>
       )}
     </g>
+  );
+}
+
+/** An icon from the game's icon set, drawn inside the board's SVG. */
+function SvgIcon({
+  name,
+  x,
+  y,
+  size,
+  className,
+}: {
+  name: IconName;
+  x: number;
+  y: number;
+  size: number;
+  className?: string;
+}) {
+  return (
+    <svg
+      className={className}
+      x={x}
+      y={y}
+      width={size}
+      height={size}
+      viewBox="0 0 256 256"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      {ICON_DATA[name].fill}
+    </svg>
   );
 }

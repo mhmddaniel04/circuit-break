@@ -5,6 +5,7 @@ import {
   type ProgressRecords,
 } from '@/features/progress';
 import { getLevelsByWorld, LEVELS } from '@/levels';
+import type { IconName, IconTone } from '@/components/ui/Icon';
 
 /** Counters the achievements need, saved with the player. */
 export interface PlayerStats {
@@ -42,8 +43,9 @@ export interface AchievementContext {
 
 export interface Achievement {
   id: string;
-  /** Shown big on the badge. */
-  icon: string;
+  /** Shown big on the badge, as a 2.5D tile. */
+  icon: IconName;
+  tone: IconTone;
   /** For the "3 / 5" progress line on locked badges. */
   goal: number;
   progress: (context: AchievementContext) => number;
@@ -60,34 +62,85 @@ const poweredDistricts = ({ records }: AchievementContext) =>
 
 /** Every badge in the game. Titles and descriptions are in i18n "rewards.achievements.<id>". */
 export const ACHIEVEMENTS: Achievement[] = [
-  { id: 'firstLight', icon: '💡', goal: 1, progress: solvedCount },
+  { id: 'firstLight', icon: 'lightbulb', tone: 'yellow', goal: 1, progress: solvedCount },
   {
     id: 'perfectionist',
-    icon: '⭐',
+    icon: 'star',
+    tone: 'yellow',
     goal: 5,
     progress: ({ records }) => LEVELS.filter((level) => records[level.id]?.stars === 3).length,
   },
-  { id: 'selfMade', icon: '🧠', goal: 10, progress: ({ stats }) => stats.noHintLevels.length },
-  { id: 'lightning', icon: '⚡', goal: 5, progress: ({ stats }) => stats.underParLevels.length },
-  { id: 'neverGiveUp', icon: '💪', goal: 1, progress: ({ stats }) => (stats.comeback ? 1 : 0) },
-  { id: 'poweredUp', icon: '🏙️', goal: 1, progress: poweredDistricts },
-  { id: 'halfCity', icon: '🌆', goal: 3, progress: poweredDistricts },
-  { id: 'cityLights', icon: '🌃', goal: 5, progress: poweredDistricts },
+  {
+    id: 'selfMade',
+    icon: 'brain',
+    tone: 'purple',
+    goal: 10,
+    progress: ({ stats }) => stats.noHintLevels.length,
+  },
+  {
+    id: 'lightning',
+    icon: 'lightning',
+    tone: 'yellow',
+    goal: 5,
+    progress: ({ stats }) => stats.underParLevels.length,
+  },
+  {
+    id: 'neverGiveUp',
+    icon: 'barbell',
+    tone: 'orange',
+    goal: 1,
+    progress: ({ stats }) => (stats.comeback ? 1 : 0),
+  },
+  { id: 'poweredUp', icon: 'buildings', tone: 'blue', goal: 1, progress: poweredDistricts },
+  { id: 'halfCity', icon: 'city', tone: 'orange', goal: 3, progress: poweredDistricts },
+  { id: 'cityLights', icon: 'moon-stars', tone: 'purple', goal: 5, progress: poweredDistricts },
   {
     id: 'bookworm',
-    icon: '📚',
+    icon: 'books',
+    tone: 'blue',
     goal: 5,
     progress: ({ records, lessons }) =>
       [1, 2, 3, 4, 5].filter((world) => isLessonDone(world, lessons, records, LEVELS)).length,
   },
-  { id: 'examReady', icon: '📝', goal: 10, progress: ({ stats }) => stats.practiceSolved },
-  { id: 'curious', icon: '💬', goal: 5, progress: ({ stats }) => stats.chatQuestions },
-  { id: 'bossSlayer', icon: '👾', goal: 5, progress: ({ stats }) => stats.bossesBeaten.length },
-  { id: 'dailyStarter', icon: '📅', goal: 1, progress: ({ stats }) => stats.dailySolved },
-  { id: 'onFire', icon: '🔥', goal: 7, progress: ({ stats }) => stats.bestStreak },
+  {
+    id: 'examReady',
+    icon: 'note-pencil',
+    tone: 'green',
+    goal: 10,
+    progress: ({ stats }) => stats.practiceSolved,
+  },
+  {
+    id: 'curious',
+    icon: 'chat-circle-dots',
+    tone: 'blue',
+    goal: 5,
+    progress: ({ stats }) => stats.chatQuestions,
+  },
+  {
+    id: 'bossSlayer',
+    icon: 'ghost',
+    tone: 'purple',
+    goal: 5,
+    progress: ({ stats }) => stats.bossesBeaten.length,
+  },
+  {
+    id: 'dailyStarter',
+    icon: 'calendar-check',
+    tone: 'blue',
+    goal: 1,
+    progress: ({ stats }) => stats.dailySolved,
+  },
+  {
+    id: 'onFire',
+    icon: 'fire',
+    tone: 'orange',
+    goal: 7,
+    progress: ({ stats }) => stats.bestStreak,
+  },
   {
     id: 'superstar',
-    icon: '🌟',
+    icon: 'sparkle',
+    tone: 'yellow',
     goal: LEVELS.length * 3,
     progress: ({ records }) => countStars(records, LEVELS),
   },

@@ -9,6 +9,7 @@ import { LESSONS } from '@/lessons';
 import { LEVELS } from '@/levels';
 import { cx } from '@/lib/cx';
 import styles from './LearnPage.module.css';
+import { Icon, IconTile } from '@/components/ui/Icon';
 
 /** Gates in the order students meet them in the game. */
 const GATES: GateType[] = ['NOT', 'AND', 'OR', 'NAND', 'NOR', 'XOR'];
@@ -23,7 +24,7 @@ export default function LearnPage() {
     <main className={styles.page}>
       <header className={styles.header}>
         <Button variant="ghost" onClick={() => navigate('/')}>
-          ← {t('map.home')}
+          <Icon name="arrow-left" /> {t('map.home')}
         </Button>
         <h1 className={styles.title}>{t('learn.title')}</h1>
       </header>
@@ -41,7 +42,15 @@ export default function LearnPage() {
                   <span className={styles.lessonWorld}>{t('map.world', { number: world })}</span>
                   <span className={styles.lessonName}>{t(`worlds.${world}.name`)}</span>
                   <span className={styles.lessonStatus}>
-                    {done ? `✅ ${t('learn.lessonDone')}` : `📖 ${t('learn.lessonStart')}`}
+                    {done ? (
+                      <>
+                        <Icon name="check-circle" /> {t('learn.lessonDone')}
+                      </>
+                    ) : (
+                      <>
+                        <Icon name="book-open" /> {t('learn.lessonStart')}
+                      </>
+                    )}
                   </span>
                 </Link>
               </li>
@@ -56,16 +65,12 @@ export default function LearnPage() {
         </h2>
         <div className={styles.tools}>
           <Link to="/practice" className={styles.tool}>
-            <span className={styles.toolIcon} aria-hidden="true">
-              📝
-            </span>
+            <IconTile name="note-pencil" tone="yellow" size="large" className={styles.toolIcon} />
             <span className={styles.toolName}>{t('learn.practice')}</span>
             <span className={styles.toolText}>{t('learn.practiceText')}</span>
           </Link>
           <Link to="/cheatsheet" className={styles.tool}>
-            <span className={styles.toolIcon} aria-hidden="true">
-              📄
-            </span>
+            <IconTile name="file-text" tone="blue" size="large" className={styles.toolIcon} />
             <span className={styles.toolName}>{t('learn.cheatSheet')}</span>
             <span className={styles.toolText}>{t('learn.cheatSheetText')}</span>
           </Link>

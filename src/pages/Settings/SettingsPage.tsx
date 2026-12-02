@@ -7,6 +7,7 @@ import { useProgressStore } from '@/features/progress';
 import { usePlayerStore } from '@/features/rewards';
 import { useSettingsStore } from '@/features/settings';
 import styles from './SettingsPage.module.css';
+import { Icon } from '@/components/ui/Icon';
 
 const SHORTCUTS = [
   ['1 – 6', 'settings.keys.gates'],
@@ -29,7 +30,7 @@ export default function SettingsPage() {
     <main className={styles.page}>
       <header className={styles.header}>
         <Button variant="ghost" onClick={() => navigate('/')}>
-          ← {t('map.home')}
+          <Icon name="arrow-left" /> {t('map.home')}
         </Button>
         <h1 className={styles.title}>{t('settings.title')}</h1>
       </header>

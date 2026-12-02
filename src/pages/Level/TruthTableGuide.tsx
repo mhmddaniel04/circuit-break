@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
 import styles from './TutorialPanel.module.css';
+import { Icon } from '@/components/ui/Icon';
 
 /** The part of the page each step talks about, so the page can make it glow. */
 export type GuideFocus = 'table' | 'switches';
@@ -32,7 +33,7 @@ export function TruthTableGuide({ onFocus, onClose }: TruthTableGuideProps) {
   return (
     <aside className={`${styles.panel} ${styles.compact}`} aria-label={t('guide.truthTable.title')}>
       <p className={styles.step}>
-        📋 {t('guide.truthTable.title')} ·{' '}
+        <Icon name="clipboard-text" /> {t('guide.truthTable.title')} ·{' '}
         {t('tutorial.step', { current: step + 1, total: STEPS.length })}
       </p>
       <p className={styles.text}>{t(STEPS[step].key)}</p>

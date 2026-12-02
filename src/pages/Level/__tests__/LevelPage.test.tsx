@@ -83,7 +83,7 @@ describe('LevelPage', () => {
     const fetchMock = vi.fn().mockResolvedValue(Response.json({ hint: 'Bit says: try NOT.' }));
     vi.stubGlobal('fetch', fetchMock);
     renderLevel('w1-l1');
-    fireEvent.click(screen.getByRole('button', { name: /^💡 hint/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^hint/i }));
     expect(screen.getByText(/costs 5 coins\. you have 30/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /buy hint · 5 coins/i }));
 
@@ -106,7 +106,7 @@ describe('LevelPage', () => {
   it('cannot buy a hint without enough coins', () => {
     usePlayerStore.setState({ coins: 2 });
     renderLevel('w1-l1');
-    fireEvent.click(screen.getByRole('button', { name: /^💡 hint/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^hint/i }));
     expect(screen.getByRole('button', { name: /buy hint/i })).toBeDisabled();
     expect(screen.getByText(/not enough coins/i)).toBeInTheDocument();
   });
@@ -114,7 +114,7 @@ describe('LevelPage', () => {
   it("uses the game's own answer when the AI is unavailable", async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
     renderLevel('w1-l1');
-    fireEvent.click(screen.getByRole('button', { name: /^💡 hint/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^hint/i }));
     fireEvent.click(screen.getByRole('button', { name: /buy hint/i }));
     fireEvent.click(await screen.findByRole('button', { name: /another hint · 10/i }));
     fireEvent.click(await screen.findByRole('button', { name: /another hint · 15/i }));
@@ -172,7 +172,7 @@ describe('LevelPage', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /show row 2 →/i }));
     expect(screen.getByText(/row 2 of 4/i)).toBeInTheDocument();
-    expect(screen.getByText(/✗ this row is wrong/i)).toBeInTheDocument();
+    expect(screen.getByText('This row is wrong')).toBeInTheDocument();
     // From row 2, the button goes on to the next wrong row.
     expect(screen.getByRole('button', { name: /show row 3 →/i })).toBeInTheDocument();
   });

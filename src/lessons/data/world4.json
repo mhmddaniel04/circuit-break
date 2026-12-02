@@ -52,7 +52,7 @@
         },
         {
           "type": "story",
-          "icon": "🚨",
+          "icon": "siren",
           "title": {
             "en": "A home alarm",
             "ms": "Penggera rumah"
@@ -64,7 +64,7 @@
         },
         {
           "type": "story",
-          "icon": "🌀",
+          "icon": "fan",
           "title": {
             "en": "A smart fan",
             "ms": "Kipas pintar"
@@ -92,8 +92,8 @@
         {
           "type": "text",
           "body": {
-            "en": "A gate with a lock 🔒 cannot be changed, so build the rest of the circuit around it. Some levels have two bulbs, and each bulb has its own truth table to match.",
-            "ms": "Get yang berkunci 🔒 tidak boleh diubah, jadi bina litar yang lain di sekelilingnya. Sesetengah tahap mempunyai dua mentol, dan setiap mentol mempunyai jadual kebenarannya sendiri."
+            "en": "A locked gate (it shows a lock icon) cannot be changed, so build the rest of the circuit around it. Some levels have two bulbs, and each bulb has its own truth table to match.",
+            "ms": "Get yang berkunci (ada ikon mangga) tidak boleh diubah, jadi bina litar yang lain di sekelilingnya. Sesetengah tahap mempunyai dua mentol, dan setiap mentol mempunyai jadual kebenarannya sendiri."
           }
         },
         {

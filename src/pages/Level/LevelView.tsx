@@ -5,6 +5,7 @@ import { BitAvatar, type BitMood } from '@/components/ui/BitAvatar';
 import { BitCharacter } from '@/components/ui/BitCharacter';
 import { Button } from '@/components/ui/Button';
 import { Confetti } from '@/components/ui/Confetti';
+import { Icon, IconTile } from '@/components/ui/Icon';
 import { Stars } from '@/components/ui/Stars';
 import {
   Board,
@@ -72,11 +73,14 @@ export function LevelView({ level, onReplay, mode = 'story' }: LevelViewProps) {
   const truthTable = hasTruthTable(level);
 
   // The truth-table guide opens by itself the first time, and again from "How does this work?".
+  // The side drawer (goal + truth table) can fold away to give the board more room.
+  const [sideOpen, setSideOpen] = useState(true);
   const [guideOpen, setGuideOpen] = useState(() => truthTable && !guideSeen);
   const [guideFocus, setGuideFocus] = useState<GuideFocus | null>(() =>
     truthTable && !guideSeen ? 'table' : null,
   );
   const openGuide = () => {
+    setSideOpen(true);
     setGuideOpen(true);
     setGuideFocus('table');
   };
@@ -170,11 +174,20 @@ export function LevelView({ level, onReplay, mode = 'story' }: LevelViewProps) {
   const districtLevels = getLevelsByWorld(level.world);
   const districtDone = districtLevels.filter((l) => records[l.id] !== undefined).length;
 
+  const passedRows = state.result?.cases.filter((testCase) => testCase.passed).length ?? 0;
+  const totalRows = getTestCases(level).length;
+
   return (
-    <main className={styles.page}>
-      <header className={styles.header}>
-        <Button variant="ghost" onClick={() => navigate(story ? '/worlds' : '/')}>
-          ← {story ? t('level.back') : t('map.home')}
+    <main className={cx(styles.page, !sideOpen && styles.sideClosed)}>
+      {/* Top bar: back, level name, timer, coins and hint, like a game HUD. */}
+      <header className={styles.hud}>
+        <Button
+          variant="ghost"
+          className={styles.back}
+          onClick={() => navigate(story ? '/worlds' : '/')}
+        >
+          <IconTile name="arrow-left" size="small" />
+          <span className={styles.backText}>{story ? t('level.back') : t('map.home')}</span>
         </Button>
         <div className={styles.titleBlock}>
           <p className={styles.levelNumber}>
@@ -185,28 +198,24 @@ export function LevelView({ level, onReplay, mode = 'story' }: LevelViewProps) {
           <h1 className={styles.title}>{level.title[lang]}</h1>
         </div>
         <div className={styles.headerChips}>
-          <p className={styles.timer}>⏱ {formatTime(shownSeconds)}</p>
+          <p className={styles.timer}>
+            <Icon name="timer" /> {formatTime(shownSeconds)}
+          </p>
           <CoinChip coins={coins} />
         </div>
-        <Button variant="secondary" onClick={toggleHint} aria-expanded={hintPanel !== 'closed'}>
-          💡 {t('level.hint')}
+        <Button
+          variant="secondary"
+          className={styles.hintButton}
+          onClick={toggleHint}
+          aria-expanded={hintPanel !== 'closed'}
+        >
+          <IconTile name="lightbulb" tone="yellow" size="small" /> {t('level.hint')}
         </Button>
       </header>
 
-      <div className={styles.layout}>
-        <section className={styles.goal} aria-labelledby="goal-title">
-          <h2 id="goal-title" className={styles.goalLabel}>
-            {t('level.goal')}
-          </h2>
-          <p className={styles.concept}>{level.concept[lang]}</p>
-          {truthTable && (
-            <p className={styles.goalRows}>
-              {t('level.goalEveryRow', { bulbs: level.bulbs.map((bulb) => bulb.id).join(', ') })}
-            </p>
-          )}
-        </section>
-
-        <div className={styles.center}>
+      <div className={styles.stage}>
+        {/* The board column: guides and hints on top, then the board, then Bit. */}
+        <div className={styles.play}>
           {level.tutorial && <TutorialPanel steps={level.tutorial} />}
           {guideOpen && <TruthTableGuide onFocus={setGuideFocus} onClose={closeGuide} />}
 
@@ -214,7 +223,7 @@ export function LevelView({ level, onReplay, mode = 'story' }: LevelViewProps) {
             <aside className={styles.hint}>
               <p>{t('level.hintCost', { cost: nextHintCost, coins })}</p>
               <Button onClick={() => void buyHint()} disabled={coins < nextHintCost}>
-                💡 {t('level.buyHint', { cost: nextHintCost })}
+                <Icon name="lightbulb" /> {t('level.buyHint', { cost: nextHintCost })}
               </Button>
               {coins < nextHintCost && <p>{t('level.notEnoughCoins')}</p>}
             </aside>
@@ -270,29 +279,70 @@ export function LevelView({ level, onReplay, mode = 'story' }: LevelViewProps) {
           </div>
         </div>
 
-        <div className={cx(styles.results, guideFocus === 'table' && styles.guideFocus)}>
-          {truthTable ? (
+        {/* The side drawer: the goal and the truth table. It can fold away on laptops. */}
+        <aside className={styles.side} aria-label={t('level.sidePanel')}>
+          {sideOpen ? (
             <>
-              <CaseTable
-                level={level}
-                result={state.result}
-                viewedCase={state.viewedCase}
-                onView={(index) => dispatch({ type: 'viewCase', index })}
-              />
-              <p className={styles.tableHint}>👆 {t('level.tapRowHint')}</p>
-              {!guideOpen && (
-                <button type="button" className={styles.howLink} onClick={openGuide}>
-                  ❓ {t('level.howItWorks')}
-                </button>
-              )}
+              <section className={styles.goal} aria-labelledby="goal-title">
+                <div className={styles.goalHead}>
+                  <h2 id="goal-title" className={styles.goalLabel}>
+                    {t('level.goal')}
+                  </h2>
+                  <button
+                    type="button"
+                    className={styles.drawerButton}
+                    onClick={() => setSideOpen(false)}
+                  >
+                    {t('level.hidePanel')} <Icon name="caret-right" />
+                  </button>
+                </div>
+                <p className={styles.concept}>{level.concept[lang]}</p>
+                {truthTable && (
+                  <p className={styles.goalRows}>
+                    {t('level.goalEveryRow', {
+                      bulbs: level.bulbs.map((bulb) => bulb.id).join(', '),
+                    })}
+                  </p>
+                )}
+              </section>
+
+              <div className={cx(styles.results, guideFocus === 'table' && styles.guideFocus)}>
+                {truthTable ? (
+                  <>
+                    <CaseTable
+                      level={level}
+                      result={state.result}
+                      viewedCase={state.viewedCase}
+                      onView={(index) => dispatch({ type: 'viewCase', index })}
+                    />
+                    <RowScore passed={passedRows} total={totalRows} tested={!!state.result} />
+                    <p className={styles.tableHint}>
+                      <Icon name="hand-tap" /> {t('level.tapRowHint')}
+                    </p>
+                    {!guideOpen && (
+                      <button type="button" className={styles.howLink} onClick={openGuide}>
+                        <Icon name="question" /> {t('level.howItWorks')}
+                      </button>
+                    )}
+                  </>
+                ) : (
+                  <p className={styles.resultsEmpty}>{t('level.resultsEmpty')}</p>
+                )}
+              </div>
             </>
           ) : (
-            <p className={styles.resultsEmpty}>{t('level.resultsEmpty')}</p>
+            <button type="button" className={styles.drawerTab} onClick={() => setSideOpen(true)}>
+              <Icon name="caret-left" />
+              <span>
+                {truthTable ? t('level.truthTable') : t('level.goal')}
+                {truthTable && state.result && ` ${passedRows}/${totalRows}`}
+              </span>
+            </button>
           )}
-        </div>
+        </aside>
       </div>
 
-      {/* The toolbox and buttons stay at the bottom of the screen, within thumb reach. */}
+      {/* The dock: gates on the left, the buttons on the right, within thumb reach. */}
       <div className={styles.tray}>
         <Toolbox
           level={level}
@@ -306,13 +356,13 @@ export function LevelView({ level, onReplay, mode = 'story' }: LevelViewProps) {
             onClick={() => dispatch({ type: 'undo' })}
             disabled={state.history.length === 0}
           >
-            ↶ {t('level.undo')}
+            <Icon name="arrow-u-up-left" /> {t('level.undo')}
           </Button>
           <Button variant="secondary" onClick={() => dispatch({ type: 'reset' })}>
-            ⟲ {t('level.reset')}
+            <Icon name="arrow-counter-clockwise" /> {t('level.reset')}
           </Button>
           <Button className={styles.testButton} onClick={handleTest}>
-            ⚡ {t('level.test')}
+            <Icon name="lightning" /> {t('level.test')}
           </Button>
         </div>
       </div>
@@ -351,7 +401,8 @@ export function LevelView({ level, onReplay, mode = 'story' }: LevelViewProps) {
 
             {outcome.daily && (
               <p className={styles.streak}>
-                🔥 {t('daily.streak', { count: outcome.daily.streak })}
+                <Icon name="fire" tone="orange" />{' '}
+                {t('daily.streak', { count: outcome.daily.streak })}
                 {!outcome.daily.firstToday && (
                   <span className={styles.streakNote}> · {t('daily.alreadyDone')}</span>
                 )}
@@ -399,7 +450,7 @@ export function LevelView({ level, onReplay, mode = 'story' }: LevelViewProps) {
               </Button>
               {nextLevel && (
                 <Button onClick={() => navigate(`/level/${nextLevel.id}`)}>
-                  {t('level.next')} →
+                  {t('level.next')} <Icon name="arrow-right" />
                 </Button>
               )}
             </div>
@@ -453,19 +504,25 @@ export function RowStrip({
         </span>{' '}
         {inputs.join(', ')} → <strong>{goals.join(', ')}</strong>
         {tested && (
-          <span className={tested.passed ? styles.rowPass : styles.rowFail}>
+          <>
             {' '}
-            {tested.passed ? '✓' : '✗'}
-          </span>
+            <Icon
+              name={tested.passed ? 'check-circle' : 'x-circle'}
+              className={tested.passed ? styles.rowPass : styles.rowFail}
+              label={tested.passed ? '✓' : '✗'}
+            />
+          </>
         )}
       </p>
       {status === 'othersWrong' && (
         <p className={cx(styles.rowStatus, styles.rowStatusWarn)}>
-          {t('level.rowOkOthersWrong', { count: wrongCount })}
+          <Icon name="check-circle" /> {t('level.rowOkOthersWrong', { count: wrongCount })}
         </p>
       )}
       {status === 'thisWrong' && (
-        <p className={cx(styles.rowStatus, styles.rowStatusFail)}>{t('level.rowIsWrong')}</p>
+        <p className={cx(styles.rowStatus, styles.rowStatusFail)}>
+          <Icon name="x-circle" /> {t('level.rowIsWrong')}
+        </p>
       )}
       <p className={styles.rowHelp}>{t('level.tapSwitches')}</p>
     </div>
@@ -528,4 +585,19 @@ function useShakeOnFail(ref: RefObject<HTMLElement | null>, result: BoardState['
       { duration: 420, easing: 'ease-out' },
     );
   }, [ref, result]);
+}
+
+/** "Rows ■■□□ 2 / 4" above the truth table: how many rows the last test got right. */
+function RowScore({ passed, total, tested }: { passed: number; total: number; tested: boolean }) {
+  const { t } = useTranslation();
+  return (
+    <p className={styles.rowScore}>
+      <span className={styles.rowScoreBar} aria-hidden="true">
+        {Array.from({ length: total }, (_, index) => (
+          <span key={index} className={cx(tested && index < passed && styles.rowScoreOn)} />
+        ))}
+      </span>
+      {tested ? t('level.rowsCorrect', { passed, total }) : t('level.rowsUntested', { total })}
+    </p>
+  );
 }

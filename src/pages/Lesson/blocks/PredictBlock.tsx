@@ -4,6 +4,7 @@ import { CircuitDemo } from '@/components/learning/CircuitDemo';
 import { applyGate, type Bit, type GateType } from '@/features/simulation';
 import { cx } from '@/lib/cx';
 import styles from './blocks.module.css';
+import { Icon, IconTile } from '@/components/ui/Icon';
 
 const INPUT_NAMES = ['A', 'B'];
 
@@ -17,7 +18,9 @@ export function PredictBlock({ gate, inputs }: { gate: GateType; inputs: Bit[] }
 
   return (
     <section className={styles.predict} aria-label={t('lesson.predictTitle')}>
-      <p className={styles.blockLabel}>🤔 {t('lesson.predictTitle')}</p>
+      <p className={styles.blockLabel}>
+        <IconTile name="question" tone="blue" size="small" /> {t('lesson.predictTitle')}
+      </p>
       <p className={styles.predictQuestion}>
         {t('lesson.predictQuestion', { inputs: inputText, gate })}
       </p>
@@ -45,7 +48,17 @@ export function PredictBlock({ gate, inputs }: { gate: GateType; inputs: Bit[] }
       <div aria-live="polite">
         {guess !== null && (
           <p className={cx(styles.feedback, right ? styles.feedbackRight : styles.feedbackWrong)}>
-            <strong>{right ? `✓ ${t('lesson.correct')}` : `✗ ${t('lesson.wrong')}`}</strong>{' '}
+            <strong>
+              {right ? (
+                <>
+                  <Icon name="check-circle" variant="duotone" /> {t('lesson.correct')}
+                </>
+              ) : (
+                <>
+                  <Icon name="x-circle" variant="duotone" /> {t('lesson.wrong')}
+                </>
+              )}
+            </strong>{' '}
             {t('lesson.predictReveal', { gate, inputs: inputText, output })}{' '}
             {t(`learn.gates.${gate}`)}
           </p>

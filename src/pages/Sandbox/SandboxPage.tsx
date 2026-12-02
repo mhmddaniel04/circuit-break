@@ -11,6 +11,7 @@ import { evaluateCircuit, getTestCases } from '@/features/simulation';
 import type { Level } from '@/levels';
 import { cx } from '@/lib/cx';
 import styles from './SandboxPage.module.css';
+import { Icon } from '@/components/ui/Icon';
 
 /** Free building: any gate in any slot, with the truth table and expression worked out live. */
 export default function SandboxPage() {
@@ -23,7 +24,7 @@ export default function SandboxPage() {
     <main className={styles.page}>
       <header className={styles.header}>
         <Button variant="ghost" onClick={() => navigate('/')}>
-          ← {t('map.home')}
+          <Icon name="arrow-left" /> {t('map.home')}
         </Button>
         <div className={styles.titleBlock}>
           <h1 className={styles.title}>{t('sandbox.title')}</h1>
@@ -145,7 +146,7 @@ function SandboxBoard({ level }: { level: Level }) {
             onClick={() => dispatch({ type: 'undo' })}
             disabled={state.history.length === 0}
           >
-            ↶ {t('level.undo')}
+            <Icon name="arrow-u-up-left" /> {t('level.undo')}
           </Button>
           <Button variant="secondary" onClick={() => dispatch({ type: 'reset' })}>
             ⟲ {t('sandbox.clear')}

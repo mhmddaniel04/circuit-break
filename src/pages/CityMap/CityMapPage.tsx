@@ -17,6 +17,7 @@ import { isBossLevel, LEVELS } from '@/levels';
 import { cx } from '@/lib/cx';
 import { prefersReducedMotion } from '@/lib/motion';
 import styles from './CityMapPage.module.css';
+import { Icon } from '@/components/ui/Icon';
 
 /** How long the city zooms into a district before a level opens. Matches the CSS. */
 export const DIVE_MS = 500;
@@ -83,7 +84,7 @@ export default function CityMapPage() {
     >
       <header className={styles.header}>
         <Button variant="ghost" onClick={() => navigate('/', { viewTransition: true })}>
-          ← {t('map.home')}
+          <Icon name="arrow-left" /> {t('map.home')}
         </Button>
         <div className={styles.titleBlock}>
           <h1 className={styles.title}>{t('map.title')}</h1>
@@ -95,7 +96,7 @@ export default function CityMapPage() {
           className={styles.total}
           title={t('map.totalStars', { earned, total: LEVELS.length * 3 })}
         >
-          ★ {earned} / {LEVELS.length * 3}
+          <Icon name="star" tone="yellow" /> {earned} / {LEVELS.length * 3}
         </p>
       </header>
 
@@ -172,12 +173,12 @@ function DistrictPanel({ district, status, onOpenLevel }: DistrictPanelProps) {
 
       {district.lessonDone ? (
         <Link to={`/lesson/${district.world}`} className={styles.lessonDone}>
-          ✅ {t('map.lessonDone')} · {t('map.reviewLesson')}
+          <Icon name="check-circle" /> {t('map.lessonDone')} · {t('map.reviewLesson')}
         </Link>
       ) : (
         <div>
           <Link to={`/lesson/${district.world}`} className={styles.lessonStart}>
-            📖 {t('map.startLesson')}
+            <Icon name="book-open" /> {t('map.startLesson')}
           </Link>
           <p className={styles.lessonNote}>{t('map.lessonFirst')}</p>
         </div>
@@ -190,7 +191,7 @@ function DistrictPanel({ district, status, onOpenLevel }: DistrictPanelProps) {
             return (
               <li key={level.id} className={cx(styles.level, styles.locked)}>
                 <span className={styles.levelNumber} aria-hidden="true">
-                  🔒
+                  <Icon name="lock-simple" />
                 </span>
                 <span className={styles.levelTitle}>
                   {level.title[lang]}
@@ -227,5 +228,9 @@ function DistrictPanel({ district, status, onOpenLevel }: DistrictPanelProps) {
 
 function BossTag() {
   const { t } = useTranslation();
-  return <span className={styles.bossTag}>👾 {t('boss.tag')}</span>;
+  return (
+    <span className={styles.bossTag}>
+      <Icon name="ghost" /> {t('boss.tag')}
+    </span>
+  );
 }

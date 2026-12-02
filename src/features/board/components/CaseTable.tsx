@@ -3,6 +3,7 @@ import { getTestCases, type CheckResult } from '@/features/simulation';
 import type { Level } from '@/levels';
 import { cx } from '@/lib/cx';
 import styles from './CaseTable.module.css';
+import { Icon } from '@/components/ui/Icon';
 
 interface CaseTableProps {
   level: Level;
@@ -100,7 +101,15 @@ export function CaseTable({ level, result, viewedCase, onView }: CaseTableProps)
                       onView(index);
                     }}
                   >
-                    {tested ? (tested.passed ? '✓' : '✗') : '→'}
+                    {tested ? (
+                      tested.passed ? (
+                        <Icon name="check-circle" variant="duotone" label="✓" />
+                      ) : (
+                        <Icon name="x-circle" variant="duotone" label="✗" />
+                      )
+                    ) : (
+                      <Icon name="arrow-right" />
+                    )}
                   </button>
                 </td>
               </tr>

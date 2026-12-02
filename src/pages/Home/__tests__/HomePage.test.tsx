@@ -38,7 +38,7 @@ describe('HomePage', () => {
     });
     renderHome();
     expect(screen.getByRole('button', { name: /play/i })).toHaveTextContent('AND Factory');
-    expect(screen.getByText(/★/).parentElement).toHaveTextContent('15 /');
+    expect(screen.getByText(/^15 \//)).toBeInTheDocument();
   });
 
   it('shows the daily challenge and the streak', () => {
