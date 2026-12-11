@@ -34,3 +34,29 @@ test('the boss battle page has no accessibility problems', async ({ page }) => {
   results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
   expect(results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
 });
+
+test('the victory screen covers the whole screen after opening the boss from the city map @mobile', async ({
+  page,
+}) => {
+  await unlockUpTo(page, 'w1-l5');
+  await page.goto('/worlds');
+  // Opening a district from the map plays the zoom-in, which must not trap the victory overlay.
+  await page.locator('a[href="/level/w1-l5"]').first().click();
+  await page.getByRole('button', { name: /fight/i }).click();
+
+  const rounds = ['w1-l2', 'w1-l3', 'w1-l4', 'w1-l5'].map((id) => LEVELS.find((l) => l.id === id)!);
+  for (const level of rounds) {
+    if (await page.getByRole('dialog').isVisible()) break;
+    await expect(page.getByText(level.title.en, { exact: true })).toBeVisible();
+    await placeSolution(page, level);
+    await page.getByRole('button', { name: /attack/i }).click();
+    await page.waitForTimeout(1500);
+  }
+
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toContainText(/flicker defeated/i);
+  const overlay = await dialog.locator('..').boundingBox();
+  const viewport = page.viewportSize()!;
+  expect(overlay).toMatchObject({ x: 0, y: 0, width: viewport.width, height: viewport.height });
+  await expect(page.getByRole('button', { name: /city map/i }).last()).toBeInViewport();
+});

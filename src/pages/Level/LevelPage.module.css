@@ -747,7 +747,9 @@
 /* ---------- Arriving from the city map ---------- */
 
 .arrive {
-  animation: rise 550ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  /* "backwards", not "both": a transform kept after the animation would trap the fixed
+     win/lose overlays inside this wrapper instead of covering the whole screen. */
+  animation: rise 550ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
 
 .flash {
